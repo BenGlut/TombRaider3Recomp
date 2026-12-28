@@ -6,13 +6,13 @@
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-iii/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-3/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-iii/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-iii/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-iii/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-3/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-3/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-3/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
   <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
 </p>
 
@@ -37,16 +37,16 @@
 
 <p align="center">
   The guide in your language:
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-iii/">English</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-iii/">Français</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-iii/">Deutsch</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-iii/">Español</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-iii/">Italiano</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-iii/">Português</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-iii/">Polski</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-iii/">Русский</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-iii/">中文</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-iii/">日本語</a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-3/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-3/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-3/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-3/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-3/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-3/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-3/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-3/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-3/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-3/">日本語</a>
 </p>
 
 > [!IMPORTANT]
