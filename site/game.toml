@@ -32,13 +32,25 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
+macos = "played from the title to the first level, saved and loaded (not released)"
 windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "The whole game"
+area = "Start, title menu and new game"
+state = "Played on macOS"
+
+[[status]]
+area = "Jungle (first level)"
+state = "Started and walked on macOS, with sound; not finished"
+
+[[status]]
+area = "Save and load"
+state = "Played on macOS: saved, restarted, loaded"
+
+[[status]]
+area = "Other levels"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "Some menu pages are drawn as plain colour gradients (not yet compared with the original)."

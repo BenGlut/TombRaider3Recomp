@@ -4,4 +4,5 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.0.1 - not released
 
-- Project folder and settings. Nothing was built or played.
+- Project folder and settings.
+- Built and played on macOS: films, title menu, new game, the Jungle with sound, a save loaded after a restart.
