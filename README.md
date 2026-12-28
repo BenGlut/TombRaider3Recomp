@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Lara Croft's third adventure, PlayStation version, running as a native program on your computer.</b><br>
-  Original speed, sound from your disc, no BIOS to find. Built from <i>your own</i> disc.
+  Original speed, sound from your disc, HD textures made on your computer, no BIOS to find. Built from <i>your own</i> disc.
 </p>
 
 <p align="center">
@@ -25,13 +25,13 @@
   <img src="docs/readme/hero.webp" alt="Lara Croft in the Jungle. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="760">
 </p>
 
-<p align="center"><sub>Recorded from this port, 30 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+<p align="center"><sub>Recorded from this port, 30 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x, HD textures on.</sub></p>
 
 <div align="center">
 
-| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
-|:---:|:---:|:---:|:---:|
-| **No BIOS to find** | **High resolution** | **Original speed** | **Sound from your disc** |
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **HD textures** | **High resolution** | **Original speed** | **Sound from your disc** |
 
 </div>
 
@@ -70,7 +70,7 @@
 | <img src="docs/screenshots/title.jpg" alt="The title menu of Tomb Raider III"> | <img src="docs/screenshots/jungle.jpg" alt="Lara on the slope at the start of the Jungle"> | <img src="docs/screenshots/inventory.jpg" alt="The inventory, with the Savegame Crystal"> |
 | <img src="docs/screenshots/camp.jpg" alt="The camp scene at the end of the Jungle"> | <img src="docs/screenshots/statistics.jpg" alt="The statistics of the Jungle"> | <img src="docs/screenshots/cave.jpg" alt="Lara running towards a cave in the Jungle"> |
 
-<p align="center"><sub>Pictures from this port, at four times the console's resolution.</sub></p>
+<p align="center"><sub>Pictures from this port, at four times the console's resolution. The one of Lara on the slope: HD textures on.</sub></p>
 
 ## What works
 
@@ -78,6 +78,7 @@
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Jungle was played by a script, then ended with the game's own level-skip buttons; the camp scene, the statistics and the next level follow. No level was played through by hand, and the other levels are not tested |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second, 30 pictures): 30 minutes in the Jungle by a script, from the kit, without a stop or a gap in the sound, on a Mac mini (M4) |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels and cutscenes, four times larger, made on your computer before the next start. In the Jungle they replace 99 % of the textured draws. The menus, their lettering, loading screens and films keep their original pictures. Some surfaces stay coarse: their original textures have very little detail |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music and effects from your disc; the music was measured at the disc's own level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved with a Savegame Crystal, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
@@ -85,7 +86,7 @@
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
 is not tested. Some menu pages (the passport, the watch of the statistics) are drawn as plain colour gradients, not yet compared
-with the console. HD textures are not in this version: they are planned for 0.2.0. Tell us how far you get:
+with the console. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/TombRaider3Recomp/issues) with your system and the place in the game.
 
 ## Play in four steps

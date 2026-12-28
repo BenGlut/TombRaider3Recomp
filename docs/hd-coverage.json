@@ -1,0 +1,49 @@
+{
+ "version": "0.2.0",
+ "where": "build of this project, macOS, 4x, pack of 40,702 names made with the mod, tools/run/hd_scenes.sh",
+ "counter": "applied_draws",
+ "scenes": {
+  "start and films": [
+   60484,
+   150100
+  ],
+  "title, ring and passport": [
+   110536,
+   275283
+  ],
+  "films and loading before the Jungle": [
+   3494089,
+   3588947
+  ],
+  "Jungle, standing at the start": [
+   556390,
+   560837
+  ],
+  "Jungle, inventory": [
+   346100,
+   504599
+  ],
+  "Jungle, running, jumping and firing": [
+   805782,
+   815917
+  ]
+ },
+ "files": {
+  "looked_at": 92,
+  "with_pictures": 68,
+  "read_by_the_tool": 38
+ },
+ "left_out": [
+  "films (FMV/*.FMV, MOVIES/*.STR): video, not textures",
+  "title, legal, credit and loading screens (PIX, PIXUS/*.RAW): compressed full screens, not read; the title's background is one of the largest shares of the menus' draws",
+  "MENU.FF (the menu ring's objects and pictures): not read",
+  "lettering and a few level tiles that the game draws as rectangles the level tables do not list (64 of the 287 textures drawn in these scenes): not matched",
+  "in the inventory, the dimmed picture of the game behind the items is not a texture of the pack"
+ ],
+ "passes": {
+  "both": 20917,
+  "first_only": 1,
+  "original": 0,
+  "why": "1 drawing of 20,918 came back damaged from the graphics card (Apple M6) and keeps pass 1; it is the engine of the common tool that decides it"
+ }
+}

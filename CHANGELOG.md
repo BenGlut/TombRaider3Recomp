@@ -2,6 +2,12 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0
+
+- HD textures (from your disc): a switch on the launcher's Mods page. The textures of the levels and cutscenes, four times larger in two
+  passes, are made on your computer before the next start. No artwork is in the download.
+- Menus, lettering, loading screens and films keep their original pictures.
+
 ## 0.1.0
 
 First public version.

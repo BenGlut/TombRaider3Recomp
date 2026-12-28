@@ -19,11 +19,12 @@ def read(source, only, say):
     drawn = {}                                             # the levels share most drawings: one picture to make, several names
     tint = os.environ.get('TR3_HD_TINT')                # for a test: every picture plain magenta, what stays as it was is not in the pack
     for name, (w, h, semi, col) in found[::int(only or 1)]:
-        if tint: col = [c and (0x7c1f | c & 0x8000) for c in col]
         n = drawn.get((w, h, tuple(col)))
         if n is None:
+            n = drawn[w, h, tuple(col)] = len(arts)
+            if tint: col = [c and (0x7c1f | c & 0x8000) for c in col]
             pal = sorted(set(col)); at = {c: i for i, c in enumerate(pal)}
-            n = drawn[w, h, tuple(col)] = len(arts); arts.append(d.texture(w, h, [at[c] for c in col], pal))
+            arts.append(d.texture(w, h, [at[c] for c in col], pal))
         names.append((name, n, None, semi))
     return arts, names
 

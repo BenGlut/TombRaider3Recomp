@@ -37,13 +37,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/tr3_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SLUS-00691-dualpass --ai"
+ai_pass = true
+time = "about 4 minutes on an Apple M6"
+size = "about 1.1 GB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]
 id = "computer"
@@ -117,7 +117,7 @@ state = "The second level starts; none of the others is tested"
 text = "Some menu pages are drawn as plain colour gradients (not yet compared with the original)."
 
 [[known_issues]]
-text = "HD textures are not in this version; they are planned for 0.2.0."
+text = "With HD textures on, the menus, their lettering, loading screens and films keep their original pictures."
 
 [[known_issues]]
 text = "Only the American disc (SLUS-00691) is supported; the French disc is not yet."
