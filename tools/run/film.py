@@ -8,9 +8,10 @@ sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'run'))
 from jungle import *
 
 # (buttons held, VBlanks): run down to the mud slide, jump over the spike pit at its foot (SQUARE; any start from 44 to 80 VBlanks after the
-# walk passes), then only walk (R1+UP stops at an edge), turn and look around (L1): nothing that can kill her
+# walk passes), walk into the next valley; then, short of its own slide, look around (L1), turn back and walk (R1+UP stops at an edge)
 TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('', 56), ('SQUARE+UP', 30), ('', 60), ('R1+UP', 200),
-        ('LEFT', 40), ('R1+UP', 180), ('RIGHT', 80), ('R1+UP', 160), ('L1+LEFT', 40), ('L1+RIGHT', 80), ('', 30), ('R1+UP', 120)]
+        ('', 20), ('L1+LEFT', 60), ('L1+RIGHT', 100), ('L1+UP', 40), ('', 40), ('LEFT', 90), ('', 20), ('R1+UP', 100), ('RIGHT', 46),
+        ('R1+UP', 80), ('', 30)]
 D = os.path.abspath(sys.argv[1]); shutil.rmtree(D, ignore_errors=True); os.makedirs(f'{D}/frames')
 
 def ask(cmd, **kw):
