@@ -1,0 +1,61 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-00691",
+  "_comment": [
+    "The boot program SLUS_006.91 is a small loader. MAIN.EXE (0x80018000) and TOMB3.EXE (the game) are whole programs of the disc.",
+    "TOMB3.EXE is linked at 0x00010000, without KSEG0, so it is declared as an extent at 0x80010000.",
+    "MAIN.EXE is named up to the end of its last function: the tables after 0x80036ED4, taken as code, fail the generated-C audit."
+  ],
+  "disc_hashes": {
+    "sha256": "992162e8442b6489d8fe39a4e540d2e9dcb72c1fba3be5d790b69b146e1bc884"
+  },
+  "images": [
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "extents": [
+        {
+          "file": "MAIN.EXE",
+          "file_offset": "0x800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x1eed4",
+          "sha256": "777c71350e126503a91031f0763196719371f60ff7b63cc2b36b58aeceedc246",
+          "load_addr": "0x80018000",
+          "entries": [
+            "0x8001FE04"
+          ]
+        },
+        {
+          "file": "TOMB3.EXE",
+          "file_offset": "0x800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x89800",
+          "sha256": "b04c6c2e74ccd712d7b0ca5629f4cde3a7b2d50dad5a1803b5390f6aaa8396d5",
+          "load_addr": "0x80010000",
+          "entries": [
+            "0x8007660C"
+          ]
+        }
+      ]
+    }
+  ],
+  "expected_records": 2,
+  "static_output": "generated/overlays_static.c",
+  "generic_exclude_files": [
+    {
+      "files": [
+        "PSX.EXE"
+      ],
+      "reason": "byte-identical copy of the boot program SLUS_006.91, which is translated as the main program"
+    },
+    {
+      "files": [
+        "MAIN.EXE",
+        "TOMB3.EXE"
+      ],
+      "reason": "named above as extents; the generic detector would add them a second time"
+    }
+  ]
+}

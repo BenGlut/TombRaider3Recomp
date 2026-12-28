@@ -1,6 +1,6 @@
 # Tomb Raider III (USA (NTSC)): notes
 
-"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+"Read" means read in the code or on the disc; "run" means seen in the running game, with its figures.
 
 ## Disc
 
@@ -22,25 +22,36 @@
   The loader calls them at addresses chosen at run time (not read yet).
 - `CUTS/*.PSX` hold one more small piece of code (offsets 0x34..0x10FC, the same in each): its format is not the one above, not read yet.
 - psxrecomp has `tools/mips_tagged_relocations.py` (AOT `tagged_relocated_files`) with the same four kinds but another frame (terminator `0xFFFFFFFF`, whole file): TR3 needs an image method, or these modules stay interpreted / compiled at run time.
-- AOT profile (`aot/overlays.json`): not written yet, so the first build translates the loader only. The generic discoverer accepts `TOMB3.EXE` (it sets the KSEG0 bit);
-  the declared `psx_exe` method refuses it (`image outside RAM`): declare `MAIN.EXE` only, and read the recipe count from the first run (`expected_records`).
+- AOT profile (`aot/overlays.json`): `MAIN.EXE` (code only, 0x1EED4 bytes) and `TOMB3.EXE` as fixed extents with `allow_missing`; 2 images, 2 recipes. Named whole, `MAIN.EXE` fails the generated-C audit
+  (7845 unsupported instructions: the tables after 0x80036ED4). The generic detector does not give these two (`Generic extractor missed required image: TOMB3.EXE` when excluded and not allowed missing).
 
-## Saves, sound, video (read, not seen running)
+## Runs (US disc)
+
+- 2026-12-28, `tools/run/route_jungle.py` on SKYNET (Apple M6): Eidos and Core Design films, menu, New Game, loading screen (India), Jungle; Lara walks and turns. 59.8 VBlanks a second in the level,
+  unknown dispatches 0, 0 audio underruns. Guest instructions: 70.7 % native, 29.3 % interpreted (1,425,457,739), first run with an empty run-time cache.
+- Menu: the ring starts on "Lara's Home"; left is "Game" (the passport, opens on "Load Game", right is "New Game"). The ring is drawn while its loading bar still runs: presses are lost until it ends.
+  A menu left alone about 7 s after that starts the demonstration.
+- To compare with real hardware: the passport pages are drawn as plain gradients.
+- To check: the host audio peak reached 32768 in two runs (clipping?).
+- Not tested yet: save and load.
+
+## Saves, sound, video (read)
 
 - Memory card: `TOMB3.EXE` opens `bu00:*` (the save code is in the game program).
 - No CD audio track: music and voices are XA (`\XA\F%d.XA;1`, F1 to F16). Video: `FMV/*.FMV` and `MOVIES/*.STR`.
 
 ## To study
 
-Module load addresses, frame step, pads.
+Module load addresses, frame step, pads; what the interpreted 29 % is.
 
 ## Commands
 
-Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4478. The disc is read from `ISO/`, which git ignores.
-Start one only if the one before ended with 0.
+Generate, build and runs go through the shared pool of machines (`pool.py`, in the owner's common notes), tags `tr3-*`. On the machine itself:
 
 ```bash
-tools/heavy_lock.sh tombraider3-gen tools/run/generate.sh
-tools/heavy_lock.sh tombraider3-build tools/run/build.sh
-tools/heavy_lock.sh tombraider3-first tools/run/run.sh build-release tools/run/first_run.py
+tools/run/generate.sh
+tools/run/build.sh
+tools/run/run.sh build-release tools/run/route_jungle.py
 ```
+
+Debug port 4478. The disc is read from `ISO/`, which git ignores.
