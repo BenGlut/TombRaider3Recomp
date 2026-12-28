@@ -29,20 +29,23 @@
 
 - 2026-12-28, `tools/run/route_jungle.py` on SKYNET (Apple M6): Eidos and Core Design films, menu, New Game, loading screen (India), Jungle; Lara walks and turns. 59.8 VBlanks a second in the level,
   unknown dispatches 0, 0 audio underruns. Guest instructions: 70.7 % native, 29.3 % interpreted (1,425,457,739), first run with an empty run-time cache.
+- 2026-12-28, `tools/run/save_load.sh` on SKYNET: New Game, Jungle, save with the crystal Lara starts with (card1.mcd, `BASLUS-00691TOMB3`), game stopped, started again, "Load Game" from the title ring: the Jungle is back,
+  the crystal is gone from the inventory. Unknown dispatches 0 and 0 audio underruns in both runs. With the run-time cache filled by earlier runs: 7,658,616 instructions interpreted in the save run, 1,515,900 in the load run.
+- Saving: the passport in a level only offers "Load Game" and "Exit to Title"; the "Savegame Crystal" of the inventory saves. Its "Are you sure?" starts on "No".
 - Menu: the ring starts on "Lara's Home"; left is "Game" (the passport, opens on "Load Game", right is "New Game"). The ring is drawn while its loading bar still runs: presses are lost until it ends.
   A menu left alone about 7 s after that starts the demonstration.
 - To compare with real hardware: the passport pages are drawn as plain gradients.
 - To check: the host audio peak reached 32768 in two runs (clipping?).
-- Not tested yet: save and load.
+- Not tested yet: a whole level to its end, the video scenes, the other levels.
 
 ## Saves, sound, video (read)
 
-- Memory card: `TOMB3.EXE` opens `bu00:*` (the save code is in the game program).
+- Memory card: `TOMB3.EXE` opens `bu00:*` (the save code is in the game program); save and load run (see Runs).
 - No CD audio track: music and voices are XA (`\XA\F%d.XA;1`, F1 to F16). Video: `FMV/*.FMV` and `MOVIES/*.STR`.
 
 ## To study
 
-Module load addresses, frame step, pads; what the interpreted 29 % is.
+Module load addresses, frame step, pads; how much of a first run is interpreted (29 % with an empty run-time cache) and whether the 40 modules should be translated ahead of time.
 
 ## Commands
 
@@ -52,6 +55,7 @@ Generate, build and runs go through the shared pool of machines (`pool.py`, in t
 tools/run/generate.sh
 tools/run/build.sh
 tools/run/run.sh build-release tools/run/route_jungle.py
+tools/run/save_load.sh
 ```
 
 Debug port 4478. The disc is read from `ISO/`, which git ignores.
