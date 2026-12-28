@@ -47,6 +47,11 @@
 
 Module load addresses, frame step, pads; how much of a first run is interpreted (29 % with an empty run-time cache) and whether the 40 modules should be translated ahead of time.
 
+Engine 042dc5e4 (2026-12-28, on a Mac mini shared with other work, not published speeds): save in the Jungle, restart and load
+passed (card `BASLUS-00691TOMB3`), 0 unknown dispatches, 3.1 million instructions interpreted in the load run. Then the Jungle
+route: 59.8 VBlanks a second, 0 unknown dispatches, 0 audio underruns, 6.0 million instructions interpreted; host sound peak 32768
+(full scale). To watch: the save run that filled the cache after the engine change had 13 audio underruns, the load run 3.
+
 ## Commands
 
 Generate, build and runs go through the shared pool of machines (`pool.py`, in the owner's common notes), tags `tr3-*`. On the machine itself:
