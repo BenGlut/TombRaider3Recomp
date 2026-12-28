@@ -3,14 +3,14 @@
 (sound.wav) and take.txt, in <folder>: frames/f0000.png and up. What is filmed is played once picture by picture, then again from the same save
 state at a stretch for the sound.
 Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.py work/film"""
-import shutil, sys
+import os, shutil, sys
+sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'run'))
 from jungle import *
 
-# (buttons held, VBlanks): run down into the jungle, then walk (R1+UP stops at an edge, so a script cannot throw her into a pit),
-# pistols out and fired, a jump, a roll
-TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('TRIANGLE', 8), ('', 60), ('CROSS', 90), ('', 20),
-        ('LEFT', 50), ('CROSS', 60), ('', 20), ('TRIANGLE', 8), ('', 50), ('SQUARE', 8), ('', 60), ('CIRCLE', 10), ('', 80),
-        ('R1+UP', 260), ('RIGHT', 46), ('R1+UP', 220), ('LEFT', 40), ('R1+UP', 200), ('', 60)]
+# (buttons held, VBlanks): run down into the jungle (a run that is known to be safe), then only walk (R1+UP stops at an edge, so a script
+# cannot throw her into a pit), turn and look around (L1): no jump, no roll, nothing that can kill her
+TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('', 30), ('LEFT', 90), ('R1+UP', 240), ('RIGHT', 46),
+        ('R1+UP', 200), ('LEFT', 46), ('R1+UP', 220), ('L1+LEFT', 40), ('L1+RIGHT', 80), ('', 30), ('R1+UP', 120)]
 D = os.path.abspath(sys.argv[1]); shutil.rmtree(D, ignore_errors=True); os.makedirs(f'{D}/frames')
 
 def ask(cmd, **kw):
@@ -39,6 +39,7 @@ last = tap(); ask('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(first), c
 # the same take a third time at the resolution of the console, for the picture that compares the two
 os.makedirs(f'{D}/console'); r = ask('video_set', internal_resolution=1)
 if r.get('applied_internal_resolution') != 1 or r.get('restart_pending'): fail(f'the resolution did not change while running: {r}')
+if call('hd_textures').get('active'): ask('hd_textures', replacements=0)          # the console's picture has its own textures
 state('load'); again = 0
 for keys, n in TAKE:
     put(1, keys)
