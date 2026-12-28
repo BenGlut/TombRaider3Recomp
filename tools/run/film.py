@@ -7,10 +7,10 @@ import os, shutil, sys
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'run'))
 from jungle import *
 
-# (buttons held, VBlanks): run down into the jungle (a run that is known to be safe), then only walk (R1+UP stops at an edge, so a script
-# cannot throw her into a pit), turn and look around (L1): no jump, no roll, nothing that can kill her
-TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('', 30), ('LEFT', 90), ('R1+UP', 240), ('RIGHT', 46),
-        ('R1+UP', 200), ('LEFT', 46), ('R1+UP', 220), ('L1+LEFT', 40), ('L1+RIGHT', 80), ('', 30), ('R1+UP', 120)]
+# (buttons held, VBlanks): run down to the mud slide, jump over the spike pit at its foot (SQUARE; any start from 44 to 80 VBlanks after the
+# walk passes), then only walk (R1+UP stops at an edge), turn and look around (L1): nothing that can kill her
+TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('', 56), ('SQUARE+UP', 30), ('', 60), ('R1+UP', 200),
+        ('LEFT', 40), ('R1+UP', 180), ('RIGHT', 80), ('R1+UP', 160), ('L1+LEFT', 40), ('L1+RIGHT', 80), ('', 30), ('R1+UP', 120)]
 D = os.path.abspath(sys.argv[1]); shutil.rmtree(D, ignore_errors=True); os.makedirs(f'{D}/frames')
 
 def ask(cmd, **kw):
