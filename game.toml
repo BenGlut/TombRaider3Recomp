@@ -38,6 +38,8 @@ strict = true
 window_title = "Tomb Raider III Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# TOMB3.EXE loads at 0x80010000, over the boot loader.
+overlay_region_floor = "0x10000"
 
 [video]
 renderer = "opengl"
