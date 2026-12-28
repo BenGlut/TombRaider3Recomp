@@ -10,6 +10,6 @@ for tap, name in ((1, 'cd'), (0, 'mix')):
     r = call('audio_wav', path=f'{W}/logs/music-{name}.wav', tap=tap, start=-1, count=441000)
     if not r.get('ok'): fail(f'audio_wav: {r}')
 json.dump({'before': a, 'after': b}, open(f'{W}/logs/music.json', 'w'))
-say('drive', {k: (a.get(k), b.get(k)) for k in ('lba', 'filter_file', 'filter_channel', 'muted', 'reading', 'mode')})
+say('drive', {k: (a.get(k), b.get(k)) for k in ('filter_file', 'filter_channel', 'muted', 'reading', 'mode')}, 'sectors', a['last_sector']['lba'], 'to', b['last_sector']['lba'])
 report()
 print('ROUTE OK')

@@ -6,10 +6,11 @@ Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.p
 import shutil, sys
 from jungle import *
 
-# (buttons held, VBlanks). R1+UP walks: a walking Lara stops at an edge, so a script cannot throw her into a pit.
-TAKE = [('', 60), ('R1+UP', 200), ('LEFT', 45), ('R1+UP', 160), ('TRIANGLE', 8), ('', 60), ('CROSS', 70), ('', 30), ('RIGHT', 60),
-        ('CROSS', 50), ('', 30), ('TRIANGLE', 8), ('', 50), ('R1+UP', 200), ('SQUARE', 8), ('', 70), ('RIGHT', 90), ('R1+UP', 200),
-        ('CIRCLE', 10), ('', 80), ('R1+UP', 220), ('LEFT', 60), ('R1+UP', 140), ('', 60)]
+# (buttons held, VBlanks): run down into the jungle, then walk (R1+UP stops at an edge, so a script cannot throw her into a pit),
+# pistols out and fired, a jump, a roll
+TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 100), ('R1+UP', 90), ('TRIANGLE', 8), ('', 60), ('CROSS', 90), ('', 20),
+        ('LEFT', 50), ('CROSS', 60), ('', 20), ('TRIANGLE', 8), ('', 50), ('SQUARE', 8), ('', 60), ('CIRCLE', 10), ('', 80),
+        ('R1+UP', 260), ('RIGHT', 46), ('R1+UP', 220), ('LEFT', 40), ('R1+UP', 200), ('', 60)]
 D = os.path.abspath(sys.argv[1]); shutil.rmtree(D, ignore_errors=True); os.makedirs(f'{D}/frames')
 
 def ask(cmd, **kw):
@@ -35,10 +36,18 @@ for keys, n in TAKE:
 state('load'); first = tap()
 for keys, n in TAKE: put(1, keys); ask('step', frames=n // 2 * 2, wait=True)
 last = tap(); ask('audio_wav', path=f'{D}/sound.wav', tap=0, start=str(first), count=str(last - first)); put(1)
+# the same take a third time at the resolution of the console, for the picture that compares the two
+os.makedirs(f'{D}/console'); r = ask('video_set', internal_resolution=1)
+if r.get('applied_internal_resolution') != 1 or r.get('restart_pending'): fail(f'the resolution did not change while running: {r}')
+state('load'); again = 0
+for keys, n in TAKE:
+    put(1, keys)
+    for _ in range(n // 2): ask('step', frames=2, wait=True); ask('screenshot_file', path=f'{D}/console/f{again:04d}.png'); again += 1
+put(1)
 miss = call('dispatch_stats').get('miss_total')
 open(f'{D}/take.txt', 'w').write(f'''Tomb Raider III (USA, SLUS-00691), the first level
 pictures: {pictures}, one every second VBlank, 30 a second
-internal resolution: {os.environ.get('IR', 'native')}
+internal resolution: {os.environ.get('IR', 'native')} (frames/); the same take at the console's resolution in console/
 sound: 44100 Hz stereo, {last - first} samples ({(last - first) / 44100:.2f} s), the same buttons played again from the same save state
 played by a script, not a person, buttons only
 unknown dispatches: {miss}

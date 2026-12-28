@@ -27,7 +27,7 @@ def read(path):
 disc, folder = sys.argv[1], sys.argv[2]
 j = json.load(open(f'{folder}/music.json')); a, b = j['before'], j['after']
 ff, fc = a['filter_file'], a['filter_channel']
-first, last = a['lba'], b['lba']
+first, last = a['last_sector']['lba'], b['last_sector']['lba']
 print(f'drive: sector {first} to {last}, file {ff} channel {fc}, muted {a["muted"]}')
 f = open(disc, 'rb'); state = [(0, 0), (0, 0)]; pcm = []; rate = 0
 for lba in range(first - 64, last + 64):
