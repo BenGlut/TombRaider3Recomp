@@ -121,7 +121,9 @@ def textures(disc, progress=lambda done, total: None, only=None, report=None):
                 high = max(index)
                 name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
                 colours = [pal[v] for v in index]      # bit 15 kept: it says see-through (the shadow under Lara), for a see-through face
-                if any(colours): out[name] = w, h, any(c & 0x8000 for c in colours), colours
+                see = any(c & 0x8000 for c in colours)
+                # "STP4": the engine then takes the picture's alpha as the see-through bit on a see-through face; under "P4" it draws it opaque
+                if any(colours): out[name.replace('-P4-', '-STP4-', 1) if see else name] = w, h, see, colours
         if report: report(path, len(pages), len(cluts) // 32, len(out) - before)
     return out
 
