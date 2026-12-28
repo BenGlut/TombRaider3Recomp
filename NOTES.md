@@ -68,3 +68,19 @@ tools/run/save_load.sh
 ```
 
 Debug port 4478. The disc is read from `ISO/`, which git ignores.
+
+## HD textures (0.2.0, branch work-0.2.0)
+
+- Level files (`DATA/*.PSX`, `CUTS/*.PSX`) hold one texture block: page count, pages of 32768 bytes (4 bpp 256x256), palette count,
+  palettes of 16 colours. No fixed place: `tools/assets/tr3_textures.py` finds it (palette smoothness). Jungle: 12 pages, 693 palettes.
+- Face records have Tomb Raider 1's 16-byte layout; sprite records too. The tables are found by runs of records that parse.
+- Video memory: file pages 0..6 at (512 + 64k, 0), 7..11 at (512 + 64(k-7), 256); palette i at (960 + 16(i % 4), 338 + i // 4).
+- A see-through picture must be named `texupload-STP4-...`: under `P4` the engine draws it opaque on a see-through face
+  (Lara's shadow became a grey disc). The colours keep bit 15.
+- `tools/assets/tr3_hdpack.py` + the common `dualpass.py`; `tools/run/hd.sh` (pack, two pictures with and without, share of draws),
+  `tools/run/hd_film.sh` (film). Start them from the project folder.
+- Jungle, start of the level: 2095 pictures, 68 MB, made in 26 s on an M6; 98.8 % of texture draws replaced; 61 of the 94 textures
+  drawn are in the pack (the rest are not from the level's pages: menus, effects).
+- Not done: the other levels, the mod that makes the pack at start (as Tomb Raider 1's), menus and effects.
+- The first run down the Jungle ends in a mud slide into spikes: a script has to jump (SQUARE) 44 to 80 VBlanks after the walk.
+
