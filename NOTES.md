@@ -80,12 +80,22 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
 - Video memory: file pages 0..6 at (512 + 64k, 0), 7..11 at (512 + 64(k-7), 256); palette i at (960 + 16(i % 4), 338 + i // 4).
 - A see-through picture must be named `texupload-STP4-...`: under `P4` the engine draws it opaque on a see-through face
   (Lara's shadow became a grey disc). The colours keep bit 15.
-- `tools/assets/tr3_hdpack.py` + the common `dualpass.py`; `tools/run/hd.sh` (pack, two pictures with and without, share of draws),
-  `tools/run/hd_film.sh` (film). Start them from the project folder.
-- Jungle, start of the level: 2095 pictures, 68 MB, made in 26 s on an M6; 98.8 % of texture draws replaced; 61 of the 94 textures
-  drawn are in the pack (the rest are not from the level's pages: menus, effects).
-- Not done: the other levels, the mod that makes the pack at start (as Tomb Raider 1's), menus and effects.
-- The first run down the Jungle ends in a mud slide into spikes: a script has to jump (SQUARE) 44 to 80 VBlanks after the walk.
+- `tools/assets/tr3_hdpack.py` + the common `dualpass.py`; the launcher runs it through the mod `tr3.hd-textures`
+  (`mods/plugins/tr3_hd_textures.cpp`, Tomb Raider 1's with this game's names). Tools, started from the project folder:
+  `tools/run/hd.sh` (two pictures with and without), `hd_film.sh` (film), `hd_scenes.sh` (builds with the mod, counts by scene).
+  For a test, `TR3_HD_LEVELS` limits the levels and `TR3_HD_TINT=1` makes every picture magenta.
+- Whole disc (38 level and cutscene files, all read): 40,702 pictures (20,918 drawings, 1 damaged by the GPU keeps pass 1),
+  1,068 MB, 181 to 225 s on an M6, up to 2.7 GB of memory while it is made.
+- Counted 2026-12-28 (`docs/hd-coverage.json`): Jungle 99 % of texture draws replaced, menus and films about 40 %. Of 287 textures
+  drawn, 64 are not in the pack: title background, lettering and the menu ring's pictures (`MENU.FF`, `PIX`, `PIXUS` not read), and a
+  few level tiles drawn as rectangles the level tables do not list.
+- Jungle, picture 60 of the old take: with every pack picture tinted, all that is textured turns magenta. The rock at the top left and
+  the far vegetation are replaced; they look coarse because their source textures have very little detail.
+- Speed and memory with the pack on: see the line below (`tools/run/hd_speed.sh`).
+- Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
+  folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
+- Film (`tools/run/film.py`, 21 s, unknown 0): after the first pit Lara slides on her own into a second one about 450 VBlanks later;
+  the take ends before it. The first pit needs a jump (SQUARE) 44 to 80 VBlanks after the walk.
 
 ## What the interpreter runs (0.1.0, measured 2026-12-28 on SKYNET, new install, empty run-time cache)
 
