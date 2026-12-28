@@ -6,10 +6,10 @@ Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.p
 import shutil, sys
 from jungle import *
 
-# (buttons held, VBlanks): run to the valley, look around, jumps, weapons out and fired
-TAKE = [('', 60), ('UP', 180), ('LEFT', 30), ('UP', 120), ('UP+SQUARE', 70), ('UP', 120), ('RIGHT', 50), ('UP', 100), ('', 30),
-        ('TRIANGLE', 8), ('', 60), ('CROSS', 90), ('', 30), ('TRIANGLE', 8), ('', 40), ('UP+SQUARE', 70), ('UP', 150), ('LEFT', 40), ('UP', 120),
-        ('CIRCLE', 10), ('', 90), ('UP', 140), ('', 60)]
+# (buttons held, VBlanks). R1+UP walks: a walking Lara stops at an edge, so a script cannot throw her into a pit.
+TAKE = [('', 60), ('R1+UP', 200), ('LEFT', 45), ('R1+UP', 160), ('TRIANGLE', 8), ('', 60), ('CROSS', 70), ('', 30), ('RIGHT', 60),
+        ('CROSS', 50), ('', 30), ('TRIANGLE', 8), ('', 50), ('R1+UP', 200), ('SQUARE', 8), ('', 70), ('RIGHT', 90), ('R1+UP', 200),
+        ('CIRCLE', 10), ('', 80), ('R1+UP', 220), ('LEFT', 60), ('R1+UP', 140), ('', 60)]
 D = os.path.abspath(sys.argv[1]); shutil.rmtree(D, ignore_errors=True); os.makedirs(f'{D}/frames')
 
 def ask(cmd, **kw):
