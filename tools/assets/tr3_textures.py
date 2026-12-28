@@ -67,7 +67,8 @@ def parts(data):
     found = []
     for q, n, m in candidates(data):
         step, share = likeness(data, q + 8 + n * PAGE, m)
-        if share > .7 and step < 6.0: found.append((step, q, n, m))
+        if share > .7 and step < 6.0 and m >= 128: found.append((step, q, n, m))      # a level has 170 to 900 palettes; a smaller block
+                                                                                  # with smooth palettes is something else (AREA51)
     if not found: return None
     _, q, n, m = min(found); tex = q + 4; clut = tex + n * PAGE + 4; end = clut + m * 32
     return [data[tex + i * PAGE:tex + (i + 1) * PAGE] for i in range(n)], data[clut:end], end
