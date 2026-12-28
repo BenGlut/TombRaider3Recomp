@@ -52,6 +52,10 @@ passed (card `BASLUS-00691TOMB3`), 0 unknown dispatches, 3.1 million instruction
 route: 59.8 VBlanks a second, 0 unknown dispatches, 0 audio underruns, 6.0 million instructions interpreted; host sound peak 32768
 (full scale). To watch: the save run that filled the cache after the engine change had 13 audio underruns, the load run 3.
 
+End of a level (2026-12-28, `tools/run/route_end.py`): the Jungle was ended with the game's own level-skip buttons (L2 R2 L2 L2 R2 L2 R2
+L2 R2 L2 L2 L2 L2 R2 L2 R2 R2 R2 R2 L2, during play, the published PlayStation sequence), not played through. The camp scene, the offer to
+save and the next level followed; 0 unknown dispatches, 0 audio underruns.
+
 ## Commands
 
 Generate, build and runs go through the shared pool of machines (`pool.py`, in the owner's common notes), tags `tr3-*`. On the machine itself:
