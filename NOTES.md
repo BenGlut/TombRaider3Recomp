@@ -87,3 +87,18 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
 - Not done: the other levels, the mod that makes the pack at start (as Tomb Raider 1's), menus and effects.
 - The first run down the Jungle ends in a mud slide into spikes: a script has to jump (SQUARE) 44 to 80 VBlanks after the walk.
 
+## What the interpreter runs (0.1.0, measured 2026-12-28 on SKYNET, new install, empty run-time cache)
+
+- 2,745 million instructions in 525 s (films, menu, 6 minutes of the Jungle). By frame of the console (565,000 processor cycles):
+  about 193,000 per frame up to the level, 95,000 in the first minute of play, 32,000 in the fourth, under 100 from the fifth on.
+- Of the 2,342 million that the address table holds (85 %): **96.2 % TOMB3.EXE**, 3.3 % the module code of `DATA/JUNGLE.PSX`
+  (0xE4F20..0xE6D48), 0.5 % not looked for; none seen from `FMV.MOD`.
+- **Why TOMB3.EXE:** it runs at 0x00010000 (KUSEG). The engine uses code translated ahead of time only at KSEG0 addresses
+  (`psx_overlay_static_find_variant`: "A KUSEG or KSEG1 alias ... stays in the interpreter"), so the 23,169 entries translated for
+  TOMB3.EXE (declared at 0x80010000 in `aot/overlays.json`) are never used. The run-time compiler does make KUSEG code, and takes
+  over in the first minutes; its cache stays on disk. The program in memory is the disc's (the hot functions are identical).
+- **What would fix it:** static variants for KUSEG in psxrecomp (`docs/SEGMENT_AWARE_CODE.md` §5.7 plans it; upstream master has not
+  done it: `aot_overlay_pipeline.py` `RAM_WINDOW` and the static dispatcher are KSEG0 only). An engine change, not tried here.
+- **The 40 modules:** they can only be translated ahead once psxrecomp reads their frame (a new image method) and handles code whose
+  address is chosen at run time. For 3 % of the interpreted instructions in the Jungle, that comes after TOMB3.EXE.
+
