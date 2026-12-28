@@ -14,7 +14,7 @@ fi
 # SOUND=real: the computer's sound device with the volume at 0, for the count of sound gaps (the stand-in device cannot show them).
 S="$DIR/settings.toml"; MUTED=""; rm -f logs/settings.before
 if [ "${SOUND:-}" = real ]; then
-  unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER; [ -f "$S" ] && cp "$S" logs/settings.before; printf '[audio]\nvolume = 0\n' > "$S"; MUTED=1
+  export SDL_AUDIO_DRIVER=coreaudio SDL_AUDIODRIVER=coreaudio; [ -f "$S" ] && cp "$S" logs/settings.before; printf '[audio]\nvolume = 0\n' > "$S"; MUTED=1
 fi
 restore() { [ -n "$MUTED" ] || return 0; if [ -f logs/settings.before ]; then mv logs/settings.before "$S"; else rm -f "$S"; fi; }
 listening() { lsof -nP -iTCP:4478 -sTCP:LISTEN >/dev/null 2>&1; }
