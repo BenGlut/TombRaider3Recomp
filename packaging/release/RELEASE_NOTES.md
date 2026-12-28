@@ -1,4 +1,4 @@
-# Tomb Raider III Recompiled @VERSION@
+# Tomb Raider III Recompiled 0.1.0
 
 First public version. Tomb Raider III for the PlayStation (USA (NTSC), SLUS-00691), built on your computer from your own disc.
 

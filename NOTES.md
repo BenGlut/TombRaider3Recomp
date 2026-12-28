@@ -31,12 +31,15 @@
   unknown dispatches 0, 0 audio underruns. Guest instructions: 70.7 % native, 29.3 % interpreted (1,425,457,739), first run with an empty run-time cache.
 - 2026-12-28, `tools/run/save_load.sh` on SKYNET: New Game, Jungle, save with the crystal Lara starts with (card1.mcd, `BASLUS-00691TOMB3`), game stopped, started again, "Load Game" from the title ring: the Jungle is back,
   the crystal is gone from the inventory. Unknown dispatches 0 and 0 audio underruns in both runs. With the run-time cache filled by earlier runs: 7,658,616 instructions interpreted in the save run, 1,515,900 in the load run.
+- 2026-12-28, `tools/run/gate.sh` on BB8 (Apple M4), 0.1.0 kit installed as a new player, real sound device at volume 0: 30.0 minutes of
+  random moves in the Jungle, 3 games (two deaths). 60.00 VBlanks a second, slowest half minute 59.98, the device took 1801 s of sound in
+  1801 s, 0 sound gaps, 0 dropped samples, unknown dispatches 0, 171 to 195 MB of memory, 2,969,694,361 instructions interpreted.
 - Saving: the passport in a level only offers "Load Game" and "Exit to Title"; the "Savegame Crystal" of the inventory saves. Its "Are you sure?" starts on "No".
 - Menu: the ring starts on "Lara's Home"; left is "Game" (the passport, opens on "Load Game", right is "New Game"). The ring is drawn while its loading bar still runs: presses are lost until it ends.
   A menu left alone about 7 s after that starts the demonstration.
 - To compare with real hardware: the passport pages are drawn as plain gradients.
 - To check: the host audio peak reached 32768 in two runs (clipping?).
-- Not tested yet: a whole level to its end, the video scenes, the other levels.
+- Not tested yet: the video scenes beyond the two films at the start, the other levels.
 
 ## Saves, sound, video (read)
 
