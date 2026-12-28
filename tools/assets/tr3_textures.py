@@ -120,8 +120,8 @@ def textures(disc, progress=lambda done, total: None, only=None, report=None):
                 index = [m[(y + j) * 64 + (x + k) // 4] >> ((x + k) % 4 * 4) & 15 for j in range(h) for k in range(w)]
                 high = max(index)
                 name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
-                colours = [0 if pal[v] == 0 else pal[v] & 0x7fff or 0x8000 for v in index]
-                if any(colours): out[name] = w, h, False, colours
+                colours = [pal[v] for v in index]      # bit 15 kept: it says see-through (the shadow under Lara), for a see-through face
+                if any(colours): out[name] = w, h, any(c & 0x8000 for c in colours), colours
         if report: report(path, len(pages), len(cluts) // 32, len(out) - before)
     return out
 
