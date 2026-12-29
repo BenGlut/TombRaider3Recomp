@@ -83,7 +83,7 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
+On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit and ran Lara in the bedroom of Lara's Home (speed and sound were not measured there). On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
 graphics card were not tested there.
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
@@ -99,7 +99,7 @@ with the console. HD textures are not in this version: they are planned for 0.2.
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Played by a script** | Built automatically, not yet played | Starts on Ubuntu 24.04, not yet played |
+| **Played by a script** | First minutes played by a script | Starts on Ubuntu 24.04, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TombRaider3Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/TombRaider3`.
