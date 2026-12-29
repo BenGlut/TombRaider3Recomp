@@ -18,12 +18,14 @@ def memory():
     return int(subprocess.check_output(['ps', '-o', 'rss=', '-p', pid], text=True)) // 1024
 
 HD = ('decoded_images', 'decode_evictions', 'gl_uploads', 'gl_evictions', 'composition_builds', 'composition_pixels')
+# as they stand (the last two: asked for since the line before); 0 on an engine without them
+HELD = ('composition_kept', 'composition_bytes', 'composition_dropped', 'composition_used', 'composition_used_bytes')
 log = open(os.environ['SAMPLES'], 'w') if os.environ.get('SAMPLES') else None
-def reading(): a, h = count(), call('hd_textures'); return time.time(), frame(), [a[0], a[1]] + [h[k] for k in HD]
+def reading(): a, h = count(), call('hd_textures'); return time.time(), frame(), [a[0], a[1]] + [h[k] for k in HD], [h.get(k, 0) for k in HELD]
 def sample():
     global before
     now = reading(); d = now[0] - before[0]
-    print(f'{now[0] - t0:6.1f} {(now[1] - before[1]) / d:6.2f} ' + ' '.join(str(b - a) for a, b in zip(before[2], now[2])), file=log, flush=True)
+    print(f'{now[0] - t0:6.1f} {(now[1] - before[1]) / d:6.2f} ' + ' '.join([str(b - a) for a, b in zip(before[2], now[2])] + [str(v) for v in now[3]]), file=log, flush=True)
     before = now
 def wait(n):
     while n > 0:
@@ -35,7 +37,7 @@ MOVES = [('UP', 80, 6), ('UP+SQUARE', 60, 4), ('LEFT', 30, 3), ('RIGHT', 30, 3),
          ('CIRCLE', 15, 1), ('R1+UP', 80, 2), ('TRIANGLE', 8, 1), ('CROSS', 30, 3), ('', 100, 2)]
 to_jungle()
 if log:
-    print('seconds vblanks/s underruns dropped ' + ' '.join(HD), file=log)
+    print('seconds vblanks/s underruns dropped ' + ' '.join(HD + HELD), file=log)
     before = reading(); print('totals at the start: ' + ' '.join(map(str, before[2])), file=log, flush=True)
 t0 = last = time.time(); f0 = f1 = frame(); s0 = s1 = count(); bad = []; n = 0; slowest = 99; games = 1
 while time.time() - t0 < MINUTES * 60:

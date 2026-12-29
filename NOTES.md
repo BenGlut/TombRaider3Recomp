@@ -103,6 +103,11 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   234 to 244 MB. Then HD Textures on, the pack made by the launcher in 233 s, 5 minutes: 59.75, two half-minutes at 58.78 (first
   one, right after the level starts) and 58.81 (at 158 s, no death or return to the title; cause not looked at), 6 sound underruns
   (3 around each), 1,088 to 1,174 MB. Real-ESRGAN was copied into the cache beforehand: its download is not tested.
+- Cause of those half-minutes and its repair (2026-12-29): the engine kept only 256 pictures put together from several replacements;
+  a view that asks for more got each one dropped just before asking again, up to 5,700 builds and card uploads a second, 24 VBlanks a
+  second. Not the decoding: a pack of the first level only, all preloaded (`tools/run/hd_decode.sh`), was as slow (58.99, slowest
+  half-minute 54.79, 14 gaps). Engine f2051c92 bounds that cache by bytes (64 MiB; the worst second asks for 561 pictures, 32 MiB).
+  Same route and small pack with it (BB8, alone): 60.00, slowest half-minute 59.99, 0 gaps, 516 to 595 MB, 1,587 builds in 5 minutes.
 - The console's dithering is kept in 0.2.0; compared for 0.3.0 (rule C92, `tools/run/dither.py`).
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
