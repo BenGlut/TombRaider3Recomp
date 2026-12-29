@@ -108,6 +108,14 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   second. Not the decoding: a pack of the first level only, all preloaded (`tools/run/hd_decode.sh`), was as slow (58.99, slowest
   half-minute 54.79, 14 gaps). Engine f2051c92 bounds that cache by bytes (64 MiB; the worst second asks for 561 pictures, 32 MiB).
   Same route and small pack with it (BB8, alone): 60.00, slowest half-minute 59.99, 0 gaps, 516 to 595 MB, 1,587 builds in 5 minutes.
+- **Real play only (rule C98, 2026-12-29).** The soak before this did not see Lara die and sat on the Game Over menus for most of
+  each run (sound heard 20 s of 300): the speeds and gaps above, and 0.1.0's 30 minutes, are partly menu figures (the cache counters
+  were taken while in play). `soak.py` now reads Lara's health and loads the level's start again on a death. Final kit (3976b77,
+  macOS zip sha256 920a6a5e9eb0f3e6), SKYNET (M6), beside other jobs: full pack 20 minutes, 14.3 in play, 24 deaths, 59.82 VBlanks a
+  second, slowest half-minute 59.80, 0 gaps, 965 to 990 MB; first-level pack 5 minutes, 3.8 in play, 9 deaths, 59.80, 1 sound gap
+  (before 255 s, not looked at).
+- Update over 0.1.0 with that kit (SKYNET): rebuild 116 s, the card unchanged, the save state of 0.1.0 loads, the volume is kept, the
+  launcher makes the pack in 194 s. Its two 5-minute runs were made before the change above.
 - The console's dithering is kept in 0.2.0; compared for 0.3.0 (rule C92, `tools/run/dither.py`).
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
