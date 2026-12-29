@@ -57,6 +57,10 @@ text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
 id = "screen"
 text = "The game drawn at up to four times the console's resolution"
 
+[[adds]]
+id = "hd"
+text = "HD textures made on your computer from your own disc, four times larger"
+
 [[controls]]
 pad = "D-pad"
 action = "Run, turn and step back; move in the menus"
