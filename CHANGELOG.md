@@ -7,6 +7,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - HD textures (from your disc): a switch on the launcher's Mods page. The textures of the levels and cutscenes, four times larger in two
   passes, are made on your computer before the next start. No artwork is in the download.
 - Menus, lettering, loading screens and films keep their original pictures.
+- Known limit with HD textures on: about 1.2 GB of memory, and a short slowdown with sound gaps once in a 10-minute test.
 
 ## 0.1.0
 

@@ -120,4 +120,7 @@ text = "Some menu pages are drawn as plain colour gradients (not yet compared wi
 text = "With HD textures on, the menus, their lettering, loading screens and films keep their original pictures."
 
 [[known_issues]]
+text = "With HD textures on, the game takes about 1.2 GB of memory and can slow down for a moment, with a gap in the sound, near a loading screen."
+
+[[known_issues]]
 text = "Only the American disc (SLUS-00691) is supported; the French disc is not yet."

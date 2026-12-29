@@ -6,5 +6,7 @@ HD textures, made on your computer from your own disc. Tomb Raider III for the P
   times larger before the next start: about 4 minutes on an Apple M6, about 1.1 GB, once. The second pass needs a graphics card with
   Vulkan or Metal.
 - Menus, lettering, loading screens and films keep their original pictures.
+- Known limit with HD textures on: about 1.2 GB of memory instead of 225 MB, and one short slowdown with sound gaps in a 10-minute
+  test on a Mac mini (M4).
 - macOS, Windows and Linux setup kits. No game disc, game code or retail BIOS is included; the free OpenBIOS is built in.
 - A script played it on macOS; no person has played it yet, and Windows and Linux play were not tested.

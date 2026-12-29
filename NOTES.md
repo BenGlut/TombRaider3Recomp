@@ -91,7 +91,11 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   few level tiles drawn as rectangles the level tables do not list.
 - Jungle, picture 60 of the old take: with every pack picture tinted, all that is textured turns magenta. The rock at the top left and
   the far vegetation are replaced; they look coarse because their source textures have very little detail.
-- Speed and memory with the pack on: see the line below (`tools/run/hd_speed.sh`).
+- Speed and memory with the pack on (`tools/run/hd_speed.sh`, 2026-12-29, BB8 (M4), the 0.1.0 kit and the whole-disc pack, 10 minutes
+  by a script, the same route with and without): with the pack 59.75 VBlanks a second, one half-minute at 55.60 (near a loading screen)
+  with 6 sound underruns (7 gaps in all), 1,115 to 1,191 MB of memory; without it 60.00, slowest half-minute 59.99, 0 gaps, 219 to
+  225 MB. The same half-minute was slow in two earlier runs (55.72 and 54.88). The engine preloads 14,896 of the 40,702 pictures
+  (512 MiB cap) and decodes the rest on demand; that this is the cause is not shown.
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
 - Film (`tools/run/film.py`, 21 s, unknown 0): after the first pit Lara slides on her own into a second one about 450 VBlanks later;
