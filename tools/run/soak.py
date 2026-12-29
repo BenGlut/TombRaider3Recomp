@@ -65,7 +65,7 @@ begin()
 if log:
     print('seconds vblanks/s underruns dropped ' + ' '.join(HD + HELD), file=log)
     before = reading(); print('totals at the start: ' + ' '.join(map(str, before[2])), file=log, flush=True)
-t0 = last = time.time(); f0 = f1 = frame(); s0 = s1 = count(); bad = []; n = 0; slowest = 99; games = 1
+t0 = last = time.time(); f0 = f1 = frame(); s0 = s1 = count(); bad = []; n = 0; slowest = 99      # no look for the title: a death is read in RAM, and the HD ground of the Jungle looked like its menu
 played = 0; deaths = stuck = loadgaps = 0; anchor = (place(), t0)
 while time.time() - t0 < MINUTES * 60:
     keys, long, _ = random.choices(MOVES, [m[2] for m in MOVES])[0]
@@ -83,19 +83,16 @@ while time.time() - t0 < MINUTES * 60:
     f, s, d = frame(), count(), call('dispatch_stats'); v = (f - f1) / (now - last); slowest = min(slowest, v); n += 1
     print(f'{time.strftime("%T")} {now - t0:6.0f} s  {v:5.2f} VBlanks a second  underruns {s[0] - s1[0]}  dropped {s[1] - s1[1]}  '
           f'heard {(s[2] - s1[2]) / 44100:5.1f} s  unknown {d["miss_total"]}  interpreted {call("dirty_ram_stats").get("insns_run")}  '
-          f'{memory()} MB  game {games}', flush=True)
+          f'{memory()} MB  deaths {deaths}', flush=True)
     if v < 59: bad.append(f'{v:.1f} VBlanks a second at {now - t0:.0f} s')
     if s[0] != s1[0]: bad.append(f'{s[0] - s1[0]} sound underruns before {now - t0:.0f} s')
     if d['miss_total']: bad.append('unknown code')
     if n % 2 == 0: shot(f'soak-{n // 2:02d}')
-    p = look()
-    if p and menu(p):          # the title ring: Lara died and the game went back. A new game.
-        games += 1; say('back at the title: new game', games); begin()
     last, f1, s1 = time.time(), frame(), count()
 d = time.time() - t0; end = count(); heard = (end[2] - s0[2]) / 44100; taken = end[3] - s0[3]
 if not heard: bad.append('no sound in the whole run')
 if not 0.95 <= taken / d <= 1.02: bad.append(f'the sound device took {taken:.0f} s of sound in {d:.0f} s: gaps cannot be told from this run')
-print(f'{d / 60:.1f} minutes, {(frame() - f0) / d:.2f} VBlanks a second, slowest half minute {slowest:.2f}, {games} games, '
+print(f'{d / 60:.1f} minutes, {(frame() - f0) / d:.2f} VBlanks a second, slowest half minute {slowest:.2f}, '
       f'sound heard {heard:.0f} s, taken by the device {taken:.0f} s of {d:.0f}, sound gaps {end[0] - s0[0]}')
 print(f'PLAYED: {played / 60:.1f} of {d / 60:.1f} minutes, {deaths} deaths, heard {heard:.0f} s; {stuck} loads when stuck, '
       f'{loadgaps} sound gaps in the loads')
