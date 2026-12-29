@@ -24,7 +24,7 @@ def loading(p):
 def menu(p):
     n = len(p) // 3; low = p[3 * (n * 3 // 4):]; m = len(low) // 3
     r, g, b = (sum(low[i::3]) / m for i in range(3))
-    return r > 110 and g > 70 and r > b + 25
+    return r > 110 and g > 70 and b > 50 and r > b + 25   # b: the Jungle's HD ground is as warm, with no blue
 
 def to_menu():
     """From the start of the game to the title ring, ready to take presses."""
