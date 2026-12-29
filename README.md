@@ -77,7 +77,7 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Jungle was played by a script, then ended with the game's own level-skip buttons; the camp scene, the statistics and the next level follow. No level was played through by hand, and the other levels are not tested |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second, 30 pictures): 30 minutes in the Jungle by a script, from the kit, without a stop or a gap in the sound, on a Mac mini (M4) |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second, 30 pictures): a script kept the kit running for 30 minutes from the Jungle on, without a stop or a gap in the sound, on a Mac mini (M4). Lara died on the way, so a good part of that time was spent in the menus: a longer test in play comes with the next version |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music and effects from your disc; the music was measured at the disc's own level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved with a Savegame Crystal, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
