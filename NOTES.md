@@ -97,6 +97,12 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   225 MB. The same half-minute was slow in two earlier runs (55.72 and 54.88). The engine preloads 14,896 of the 40,702 pictures
   (512 MiB cap) and decodes the rest on demand; that this is the cause is not shown. In time: 2.2 to 2.6 s of play are lost in that
   half-minute (three runs).
+- Update over the public 0.1.0 (`tools/run/update.sh`, 2026-12-29, BB8 (M4), kit built from 88ccef3, sha256 d4d29bd3db004d56): the
+  setup window says the folder holds 0.1.0, Generate & rebuild takes 122 s, the program is new, the card is unchanged, the save state
+  made with 0.1.0 loads, the volume is kept; 5 minutes: 60.00 VBlanks a second, slowest half-minute 59.97, 0 sound gaps, unknown 0,
+  234 to 244 MB. Then HD Textures on, the pack made by the launcher in 233 s, 5 minutes: 59.75, two half-minutes at 58.78 (first
+  one, right after the level starts) and 58.81 (at 158 s, no death or return to the title; cause not looked at), 6 sound underruns
+  (3 around each), 1,088 to 1,174 MB. Real-ESRGAN was copied into the cache beforehand: its download is not tested.
 - The console's dithering is kept in 0.2.0; compared for 0.3.0 (rule C92, `tools/run/dither.py`).
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
