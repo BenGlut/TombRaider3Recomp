@@ -91,8 +91,11 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `run.sh`: <build folder> <script.py> [arguments]: start the game hidden and silent on port 4478 with its own memory cards, run the script, stop the game.
 - `save_load.sh`: save in the first level, restart the game, load the save.
 - `soak.py`: <minutes>: the first level at normal speed for <minutes> without a stop: a new game, then random moves with the pad; back at the title (a dead ...
+- `sound.py`: <take folder>: 30 s of the Jungle's sound in <folder>/sound.wav, the buttons of take.py's route.json and then more running.
 - `steps.py`: what every route needs, any game.
 - `stills.py`: <route.py>: play a route and keep, beside each of its pictures, the same picture at the internal resolution the game is drawing at ...
+- `take.py`: <folder> search | take.py <folder> <route.json>: the film of a release, from a kit with its HD pack on.
+- `take.sh`: <kit zip> <take folder> search | <route.json>: the film of a release on one machine: the kit installed as a new player in work/kit-film-<version>, ...
 - `update.py`: before|after: the save state across an update (tools/run/update.sh).
 - `update.sh`: <public version's kit.zip> <new kit.zip> <new folder> rules C53 and C78, by the player's path.
 - `vram.py`: to the first level, then the whole video memory (1024 x 512 words) in logs/vram.bin and the 2 MB of memory in logs/ram.bin, to compare with the disc.
@@ -121,7 +124,10 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
 - `symbols.toml`
   - 4: pc = 0x80013D6C
+- `tools/run/take.py`
+  - 18: HP = 0x801D343A # the Jungle's Lara: hit points, then x, y, z at +0x1E
 - `NOTES.md`
   - 9: - Serial SLUS-00691, volume SLUS_00691. Program SLUS_006.91: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 14: - `MAIN.EXE`: 0x80018000, 0x37800 bytes, bss 0x8004F034 + 0x6800. Legal screens, `\MOVIES\*.STR`, then `cdrom:\TOMB3.EXE;1`. The 512,000-byte file is longer than the program.
   - 26: (7845 unsupported instructions: the tables after 0x80036ED4). The generic detector does not give these two (`Generic extractor missed required image: TOMB3.EXE` when excluded and not allowed missing).
+  - 125: after the Jungle (level skip). `take.py ... search` steers new routes by Lara's heading (HP+0x2C, 0x801D3466). Dithering on shows

@@ -116,6 +116,14 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   (before 255 s, not looked at).
 - Update over 0.1.0 with that kit (SKYNET): rebuild 116 s, the card unchanged, the save state of 0.1.0 loads, the volume is kept, the
   launcher makes the pack in 194 s. Its two 5-minute runs were made before the change above.
+- **HD textures do not come back with a save state (found 2026-12-29, open).** The engine writes the HD sidecar (`.hdres`) only for
+  numeric packs (`gpu_hd_textures_residency_save`); this pack is matched by upload name, so after a state is loaded the pictures stay
+  original until the game sends them again (next level). The memory card's saves load a level and are not concerned. 0.2.0 has this.
+  For the engine list.
+- **Film of 0.2.0** (`tools/run/take.sh <kit zip> hero/take-0.2.0 tools/run/take_route.json`, on the mini): the public kit, HD with
+  dithering off against original with dithering on, same presses from a state saved on the menu, 450 pictures each, then the cut scene
+  after the Jungle (level skip). `take.py ... search` steers new routes by Lara's heading (HP+0x2C, 0x801D3466). Dithering on shows
+  its grid on the mud at 4x: off is better (for 0.3.0). The sound needs a build with `PSX_DEBUG_TOOLS=ON`: a player's build keeps none.
 - The console's dithering is kept in 0.2.0; compared for 0.3.0 (rule C92, `tools/run/dither.py`).
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
