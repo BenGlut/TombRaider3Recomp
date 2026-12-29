@@ -95,7 +95,9 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
   by a script, the same route with and without): with the pack 59.75 VBlanks a second, one half-minute at 55.60 (near a loading screen)
   with 6 sound underruns (7 gaps in all), 1,115 to 1,191 MB of memory; without it 60.00, slowest half-minute 59.99, 0 gaps, 219 to
   225 MB. The same half-minute was slow in two earlier runs (55.72 and 54.88). The engine preloads 14,896 of the 40,702 pictures
-  (512 MiB cap) and decodes the rest on demand; that this is the cause is not shown.
+  (512 MiB cap) and decodes the rest on demand; that this is the cause is not shown. In time: 2.2 to 2.6 s of play are lost in that
+  half-minute (three runs).
+- The console's dithering is kept in 0.2.0; compared for 0.3.0 (rule C92, `tools/run/dither.py`).
 - Kit trial 0.2.0 (c37a8da, macOS, cloned from this Mac): installs as a new player in 76 s, `tr3.hd-textures` is on the mods page's
   folder, no disc data in the zip. The launcher's own run of the tool from that kit was not driven.
 - Film (`tools/run/film.py`, 21 s, unknown 0): after the first pit Lara slides on her own into a second one about 450 VBlanks later;
