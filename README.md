@@ -147,6 +147,10 @@ sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev
 On the title screen, the ring opens on *Lara's Home* (the training house). Press **Left** for the passport: *New Game* or
 *Load Game*. A game is saved during a level only, with a Savegame Crystal from the inventory.
 
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Tomb_Raider_III`**: the
+window names the version it found. Click **Generate & rebuild** again; it compiles the whole game again (a few minutes). Your memory
+cards, save states and settings stay. If you moved or renamed the folder after installing it, unzip into a new one.
+
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.
 

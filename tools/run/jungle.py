@@ -60,7 +60,7 @@ def crystal(p):
 def cards():
     """The files saved on the test memory cards: (card file, save name)."""
     found = []
-    for path in sorted(p for p in glob.glob('saves-test/**/*', recursive=True) if os.path.isfile(p)):      # one folder a BIOS
+    for path in sorted(p for p in glob.glob(os.environ.get('SAVES', 'saves-test') + '/**/card*.mc*', recursive=True) if os.path.isfile(p)):      # one folder a BIOS
         d = open(path, 'rb').read()
         if d[:2] != b'MC': continue
         for k in range(1, 16):
