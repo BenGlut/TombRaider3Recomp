@@ -72,7 +72,7 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `hd.sh`: [level files]: make the HD pack (DualPass, both passes) for the levels given (default: the Jungle) in the build folder, switch the engine's texture ...
 - `hd_all.sh`: the HD pack of every level of the disc, both passes, in work/hdpack-all; its time and size.
 - `hd_compare.py`: the Jungle with the HD pack and without, at the same two places: pictures 60 and 150 of the film's take (tools/run/film.py), played twice from one ...
-- `hd_decode.sh`: <0.2.0 kit zip> [pack:minutes ..., default "small:5 full:5"]: is a slow moment with HD textures on the decoding of pictures while the game draws? ...
+- `hd_decode.sh`: <0.2.0 kit zip> [packs, default "full small"]: is a slow moment with HD textures on the decoding of pictures while the game draws? soak.py for 5 ...
 - `hd_film.sh`: the film with the HD pack on (the Jungle's levels), recorded with the measure build like filmjob.sh.
 - `hd_scenes.py`: the texture draws replaced by HD pictures, scene by scene, for docs/hd-coverage.json (rule C29).
 - `hd_scenes.sh`: build the game, make the HD pack of the whole disc as the mod does at start, switch the mod on and count the replaced draws (hd_scenes.py).
@@ -90,7 +90,7 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `route_save.py`: New Game, then save in the first level with the save crystal Lara starts with; pictures in logs/shots.
 - `run.sh`: <build folder> <script.py> [arguments]: start the game hidden and silent on port 4478 with its own memory cards, run the script, stop the game.
 - `save_load.sh`: save in the first level, restart the game, load the save.
-- `soak.py`: <minutes>: the first level at normal speed for <minutes>: a new game, a save state at its start, then random moves with the pad.
+- `soak.py`: <minutes>: the first level at normal speed for <minutes> without a stop: a new game, then random moves with the pad; back at the title (a dead ...
 - `steps.py`: what every route needs, any game.
 - `stills.py`: <route.py>: play a route and keep, beside each of its pictures, the same picture at the internal resolution the game is drawing at ...
 - `update.py`: before|after: the save state across an update (tools/run/update.sh).
@@ -121,8 +121,6 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
 - `symbols.toml`
   - 4: pc = 0x80013D6C
-- `tools/run/soak.py`
-  - 32: HP = 0x801D343A
 - `NOTES.md`
   - 9: - Serial SLUS-00691, volume SLUS_00691. Program SLUS_006.91: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 14: - `MAIN.EXE`: 0x80018000, 0x37800 bytes, bss 0x8004F034 + 0x6800. Legal screens, `\MOVIES\*.STR`, then `cdrom:\TOMB3.EXE;1`. The 512,000-byte file is longer than the program.

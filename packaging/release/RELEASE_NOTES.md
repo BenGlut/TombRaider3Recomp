@@ -7,7 +7,8 @@ HD textures, made on your computer from your own disc. Tomb Raider III for the P
   Vulkan or Metal.
 - Menus, lettering, loading screens and films keep their original pictures.
 - With HD textures on there are no slowdowns: a script played for 14 minutes out of 20 on a Mac mini (M6), loading the start of the
-  level again each time Lara died, without a gap in the sound. The game then takes about 1 to 1.2 GB of memory instead of about 225 MB.
+  level again each time Lara died, without a gap in the sound; a shorter run of five minutes had one short gap, cause not looked for.
+  The game then takes about 1 to 1.2 GB of memory instead of about 225 MB.
 - **Updating from 0.1.0:** close the game, unzip the new kit over the same folder, open **Tomb_Raider_III** and click
   **Generate & rebuild** again. It compiles the whole game again (a few minutes); memory cards, save states and settings stay. If you
   moved or renamed the folder after installing it, unzip into a new one. Tried on macOS only.
