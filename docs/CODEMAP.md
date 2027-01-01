@@ -54,8 +54,13 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.
 - `dualpass_dml.py` [--cards --install --run --models --adapter src dst]: a second way to run pass 2 of dualpass.py, for NVIDIA cards on Windows: the same model on DirectML instead of Vulkan.
+- `dualpass_tiles.py`: Bound oversized standalone inference; preserve whole-art identity and final coordinates.
+- `test_dualpass_colours.py`: Synthetic long-palette standalone checks; all picture bytes stay in memory.
+- `test_dualpass_tiles.py`: Synthetic geometry/colour/alpha checks; real GPU proof is a separate one-screen gate.
+- `test_tr3_screens.py`: Synthetic screen and menu-reader checks; no game data required.
 - `test_xxh3.py`: xxh3.py against the engine's C copy of xxHash, on every length up to 2050 and on whole texture pages.
 - `tr3_hdpack.py`: make an HD texture pack for Tomb Raider III (PS1, 1998, USA) from your own disc.
+- `tr3_screens.py`: Read TR3's headerless method-2 screens and the TIM pictures in MENU.FF.
 - `tr3_textures.py`: the textures of Tomb Raider III (PlayStation, 1998), read from the player's own disc.
 - `xxh3.py`: XXH3 64 bits, seed 0, in plain Python: the hash by which the engine names a texture. xxh3(bytes) -> int.
 
@@ -125,3 +130,5 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 9: - Serial SLUS-00691, volume SLUS_00691. Program SLUS_006.91: load 0x80010000, entry 0x80013D6C, size 0x5800.
   - 14: - `MAIN.EXE`: 0x80018000, 0x37800 bytes, bss 0x8004F034 + 0x6800. Legal screens, `\MOVIES\*.STR`, then `cdrom:\TOMB3.EXE;1`. The 512,000-byte file is longer than the program.
   - 26: (7845 unsupported instructions: the tables after 0x80036ED4). The generic detector does not give these two (`Generic extractor missed required image: TOMB3.EXE` when excluded and not allowed missing).
+- `tools/assets/tr3_screens.py`
+  - 4: The US game's decoder is at 0x80065840; 0x800654E4 uploads lines 8..247.

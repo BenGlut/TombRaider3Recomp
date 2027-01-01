@@ -9,7 +9,7 @@ only reads its disc, and says what it found:
   def read(source, only, say): return arts, sheets                  # see Art and Tool
   if __name__ == '__main__': d.run(d.Tool('My Game', 'my_hdpack.py', 1, 'my-texture-replacements', read, __doc__))
 
-Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by levraigreg's way; see directml().
+Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by Gregware-p's way; see directml().
 
 Correct a fault HERE, never in a copy: every game takes this file and dualpass_dml.py from the framework."""
 import argparse, collections, itertools, math, os, re, struct, zlib, hashlib, multiprocessing, platform, shutil, subprocess, sys, tempfile, threading, time, zipfile
@@ -638,14 +638,15 @@ def holes(px, pal):
 def texture_1(job):
     """pass 1 of a texture, one picture for each of its names -> for each, the alpha of its dots"""
     a, out, names = job; w, h = a.w, a.h; W, H = w + 2 * PAD, h + 2 * PAD; iy, ix = around(w, h, *a.more); col = [a.pal[i] for i in a.px]; pad = lambda t: [t[y * w + x] for y in iy for x in ix]
-    # a value is an entry of the palette, or 256 + the place of a hole: what fills it is not a colour of the palette, and follows each palette
-    full = filled(col, w, h); near = nearness(lambda v: a.pal[v] if v < 256 else full[v - 256], thin=a.thin)
-    big = scale2x(scale2x(pad([i if c else 256 + n for n, (i, c) in enumerate(zip(a.px, col))]), W, H, near), W * 2, H * 2, near); big = [v for r in inside(big, W * 4, a, 4) for v in r]
+    # A hole sentinel must lie beyond every real palette index, including C16 palettes.
+    base = max(256, len(a.pal))
+    full = filled(col, w, h); near = nearness(lambda v: a.pal[v] if v < base else full[v - base], thin=a.thin)
+    big = scale2x(scale2x(pad([i if c else base + n for n, (i, c) in enumerate(zip(a.px, col))]), W, H, near), W * 2, H * 2, near); big = [v for r in inside(big, W * 4, a, 4) for v in r]
     used = sorted(set(big)); few = len(used) <= 256; line = outline(pad(col), W, H); line = line and [m for r in inside(line, W * 4, a, 4) for m in r]; alphas = []
     if few: at = {v: n for n, v in enumerate(used)}; big = bytes([at[v] for v in big]); draw = lambda t: big.translate(bytes([t[v] for v in used]).ljust(256, b'\0'))
     else: draw = lambda t: bytes([t[v] for v in big])
     for name, pal, semi in names:
-        look = pal or a.pal; full = filled([look[i] for i in a.px], w, h); tab = {v: look[v] if v < 256 else full[v - 256] for v in used}; alpha = draw({v: 143 if semi and c & 0x8000 else 255 for v, c in tab.items()})
+        look = pal or a.pal; full = filled([look[i] for i in a.px], w, h); tab = {v: look[v] if v < base else full[v - base] for v in used}; alpha = draw({v: 143 if semi and c & 0x8000 else 255 for v, c in tab.items()})
         if line: alpha = bytes([0 if not m else 127 if semi and m == 2 else v for m, v in zip(line, alpha)])
         rgba = bytearray(len(big) * 4); rgba[3::4] = alpha; rgb = {v: c16(c or 0x8000) for v, c in tab.items()}
         for k in range(3): rgba[k::4] = draw({v: c[k] for v, c in rgb.items()})
@@ -752,9 +753,11 @@ def left(folder, names):
 
 def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=None, way=None):
     """-> (pictures, damaged drawings, what failed or None, note or None). way: DirectML instead of the Vulkan program, which then is not started at all"""
-    src = os.path.join(tmp, 'src'); os.makedirs(src); page = pages(arts); name = lambda i: '%04d.png' % i
+    import dualpass_tiles
+    work, tiles = dualpass_tiles.expand(arts, PAGE, edge, wide, Art) if isinstance(sheets, list) else (arts, None)
+    src = os.path.join(tmp, 'src'); os.makedirs(src); page = dualpass_tiles.atlases(work, pages); name = lambda i: '%04d.png' % i
     stay = os.path.join(os.path.dirname(os.path.abspath(tmp)), 'tools', 'unfinished')      # the AI's pages outlive a run that is stopped: the next one asks only for the others
-    names = []; n = len(say.pool(pool.imap_unordered(write_page, [(os.path.join(src, name(i)), [(arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p0, p1, 'Preparing pass 2'))
+    names = []; n = len(say.pool(pool.imap_unordered(write_page, [(os.path.join(src, name(i)), [(work[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p0, p1, 'Preparing pass 2'))
     for i in range(n):                                # a page is known by what is on it
         with open(os.path.join(src, name(i)), 'rb') as f: key = hashlib.sha256(f.read()).hexdigest()[:32] + '.png'
         os.replace(os.path.join(src, name(i)), os.path.join(src, key)); names.append(key)
@@ -774,7 +777,8 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
             if LOST.decode() in err: why = 'the graphics card stopped (Vulkan error -4) after %d of %d pictures' % (done(), n)
             elif code or done() != n: why = 'Real-ESRGAN failed (%d of %d pictures): %s' % (done(), n, last(code, err))
             else:
-                for part in say.pool(pool.imap_unordered(read_page, [(os.path.join(src, names[i]), os.path.join(dst, names[i]), [(k, arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p2, p2 + (.95 - p2) * .6, 'Finishing'): hd.update(part)
+                for part in say.pool(pool.imap_unordered(read_page, [(os.path.join(src, names[i]), os.path.join(dst, names[i]), [(k, work[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p2, p2 + (.95 - p2) * .6, 'Finishing'): hd.update(part)
+                hd = dualpass_tiles.restore(hd, arts, tiles)
                 bad = sum(v is None for v in hd.values())           # before the kept ones are taken out
                 if bad * 20 > max(len(arts), 20): why = 'the graphics card returned damaged pictures (%d of %d)' % (bad, len(arts))
         if not why: break
