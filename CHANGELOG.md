@@ -4,6 +4,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.3.0
 
+- Setup kits exclude the framework runtime test tree and refuse memory-card files; production sources and programs are unchanged.
+
 - HD textures from your disc now include nine title, legal and loading pictures. Menu-ring objects, other menu pages,
   credits, end pictures and films retain their original artwork.
 - Existing level and cutscene pictures are unchanged. A pack made by 0.2.0 can be extended; its existing pictures are preserved.

@@ -67,6 +67,10 @@ Version 0.3.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `tr3_textures.py`: the textures of Tomb Raider III (PlayStation, 1998), read from the player's own disc.
 - `xxh3.py`: XXH3 64 bits, seed 0, in plain Python: the hash by which the engine names a texture. xxh3(bytes) -> int.
 
+## tools/packaging
+- `filter_setup_kit.py` [archive --stage]: Exclude the framework runtime test tree from newly built setup kits; refuse other memory cards.
+- `test_filter_setup_kit.py`: Synthetic setup-kit exclusion and integrity checks; no game or captured memory-card bytes.
+
 ## tools/run
 - `build.sh`: [measure]: the program, in build-release/.
 - `dbg.py`: Wait until the game made n more VBlanks: the same time for the game whether it is paced or runs as fast as it can.
