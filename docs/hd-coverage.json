@@ -1,6 +1,6 @@
 {
- "version": "0.2.0",
- "where": "build of this project, macOS, 4x, pack of 40,702 names made with the mod, tools/run/hd_scenes.sh",
+ "version": "0.3.0",
+ "where": "Historical 0.2.0 level-route counters retained; new 0.3.0 screens and actual-kit results recorded separately below.",
  "counter": "applied_draws",
  "scenes": {
   "start and films": [
@@ -26,6 +26,14 @@
   "Jungle, running, jumping and firing": [
    805782,
    815917
+  ],
+  "0.3.0 kit start, title and loading combined": [
+   1404063,
+   1767197
+  ],
+  "0.3.0 kit Jungle five living minutes": [
+   10566330,
+   10647265
   ]
  },
  "files": {
@@ -35,15 +43,43 @@
  },
  "left_out": [
   "films (FMV/*.FMV, MOVIES/*.STR): video, not textures",
-  "title, legal, credit and loading screens (PIX, PIXUS/*.RAW): compressed full screens, not read; the title's background is one of the largest shares of the menus' draws",
   "MENU.FF (the menu ring's objects and pictures): not read",
   "lettering and a few level tiles that the game draws as rectangles the level tables do not list (64 of the 287 textures drawn in these scenes): not matched",
-  "in the inventory, the dimmed picture of the game behind the items is not a texture of the pack"
+  "in the inventory, the dimmed picture of the game behind the items is not a texture of the pack",
+  "Moving menu-ring objects, other menu pages, credits, end pictures and films; nine title/legal/loading pictures are now included."
  ],
  "passes": {
-  "both": 20917,
+  "both": 20935,
   "first_only": 1,
   "original": 0,
   "why": "1 drawing of 20,918 came back damaged from the graphics card (Apple M6) and keeps pass 1; it is the engine of the common tool that decides it"
- }
+ },
+ "historical_scene_version": "0.2.0",
+ "new_screens": 9,
+ "pack_names": 40720,
+ "upgrade": {
+  "from": "0.2.0",
+  "old_pack_names": 40702,
+  "old_png_bytes_preserved": true,
+  "launcher_updated_pack": true,
+  "living_slots_restored": 2
+ },
+ "kit_play": [
+  {
+   "mode": "original",
+   "seconds": 300.2445317499805,
+   "vblanks_per_second": 60.00775399634291,
+   "device_clock_ratio": 0.9999649680729338,
+   "applied_draws_delta": 0
+  },
+  {
+   "mode": "hd",
+   "seconds": 301.0164576660027,
+   "vblanks_per_second": 60.00004165898415,
+   "device_clock_ratio": 1.0000233688135989,
+   "applied_draws_delta": 10566330
+  }
+ ],
+ "new_screens_coverage_gain_measured": false,
+ "acoustic_listening_tested": false
 }

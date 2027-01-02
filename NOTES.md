@@ -72,7 +72,7 @@ tools/run/save_load.sh
 
 Debug port 4478. The disc is read from `ISO/`, which git ignores.
 
-## Strict title, legal and loading pictures (0.3.0, validation in progress)
+## Strict title, legal and loading pictures (0.3.0)
 
 - The nine exact supported paths are `PIX/INITLOAD.RAW`, `PIX/HOUSE.RAW`, `PIX/INDIA.RAW`, `PIX/LONDON.RAW`,
   `PIX/NEVADA.RAW`, `PIX/SOUTHPAC.RAW`, `PIX/ANTARC.RAW`, `PIXUS/TITLEUS.RAW` and `PIXUS/LEGALUS.RAW`.
@@ -89,7 +89,7 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
 - Same binary, card and route with HD: 301.401 s, 60.0032 VBlanks/s, slowest interval 59.9740, health 1000, 191 changed-position
   samples, zero sound underruns/drops/unknown dispatches, muted CoreAudio clock 100.00585%. Both modes passed visual review.
   This checks the existing HD route too; its applied-draw count is not a new 0.3.0 gain over 0.2.0.
-- Public-kit update and final platform-kit validation remain pending. Historical 0.2.0 measurements below do not count as those
+- The final clean-kit update and platform checks are recorded below; Historical 0.2.0 measurements below do not count as those
   gates. No dithering change is part of this version.
 
 ## HD textures (0.2.0, branch work-0.2.0)
@@ -157,3 +157,12 @@ Debug port 4478. The disc is read from `ISO/`, which git ignores.
 - **The 40 modules:** they can only be translated ahead once psxrecomp reads their frame (a new image method) and handles code whose
   address is chosen at run time. For 3 % of the interpreted instructions in the Jungle, that comes after TOMB3.EXE.
 
+
+## 0.3.0 final clean-kit gates (2027-01-02)
+
+- Update tested from a verified public 0.2.0 installed program and copied genuine card; the old public ZIP was not installed.
+- Two save-state slots were made with living, moving Lara; both restored health and position after Generate & rebuild.
+- Cards and settings survived; the launcher upgraded the old HD pack from 40,702 to 40,720 names with old PNG bytes unchanged.
+- Actual-kit original and HD runs each passed five continuous living minutes on Apple M4, real audio device muted.
+- Windows 11 generated, built and opened. Ubuntu 24.04 Docker generated, built and reached frame 6,496; no Linux speed/audio claim.
+- A small disc-index sample did not establish missing half-size copies; far-wall runtime coverage remains unproven and is deferred to 0.4.0.

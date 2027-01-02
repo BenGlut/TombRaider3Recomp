@@ -107,7 +107,7 @@ state = "Played on macOS"
 
 [[status]]
 area = "Jungle (first level)"
-state = "Candidate 0.3.0: five continuous living minutes in each original/HD mode at 60.00 VBlanks/s on Apple M4, with no sound-device gaps; muted scripted tests. Kit validation pending; not played through."
+state = "Five continuous minutes in each original/HD mode at 60 VBlanks/s on Apple M4; scripted tests with muted real audio. Not played through."
 
 [[status]]
 area = "Save and load"

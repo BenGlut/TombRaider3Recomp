@@ -1,19 +1,15 @@
 # Tomb Raider III Recompiled 0.3.0
 
-Draft: validation is in progress. This version is not ready to publish.
+HD textures from your own disc now include nine title, legal and loading pictures. Existing level and cutscene textures are unchanged.
+Moving menu-ring objects, other menu pages, credits, end pictures and films keep their original artwork. No game artwork is included in the kits.
 
-HD pictures are made on your computer from your own disc. This version adds nine title, legal and loading pictures to the
-existing level and cutscene textures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their
-original artwork. No game artwork is included in the kits.
+To update from 0.2.0, unzip the new kit over the same folder and click **Generate & rebuild**. Your cards, save states and settings survive.
+With **HD Textures (from your disc)** enabled, the launcher updates the old pack automatically: 40,702 to 40,720 names, preserving every old picture.
+A full pack took about nine minutes on Apple M4. One existing damaged second-pass drawing retains its first pass, as in 0.2.0.
 
-The full pack took about nine minutes on an Apple M4. All existing 0.2.0 pack pictures were byte-identical in both a fresh pack
-and an extension of a copied old pack. One existing damaged second-pass drawing retains its first pass, as in 0.2.0.
+Tried: the macOS kit on Apple M4, including the update from the public 0.2.0 program, two living-game save states restored, and five continuous
+minutes in the Jungle in each original/HD mode at about 60 VBlanks/s. No sound-device gaps or dropped samples; the real audio device was muted.
+These are scripted first-level tests, without acoustic listening or a full playthrough. Windows 11: the kit generated, built and opened.
+Linux: the kit generated, built and reached frame 6,496 in Ubuntu 24.04 under Docker; no native Linux speed or sound claim.
 
-The candidate loaded copied cards written by the genuine public 0.2.0. Living Jungle movement ran without interruption for
-300.212 seconds without HD and 301.401 seconds with HD, both at 60.00 VBlanks/s on Apple M4, with no sound-device underruns or
-dropped samples. The real sound device was muted. These were scripted candidate tests, not acoustic listening tests or complete
-playthroughs. The HD run validates the existing level pack too; its draw count is not a new gain from the nine added screens.
-Update and actual platform-kit results remain pending.
-
-Updating from 0.2.0 will use the same folder and Generate & rebuild. Preservation of cards, save states and settings must still
-be validated on the new kit before this draft can become a release.
+Setup kits exclude fixture memory-card and save-state data while retaining the source and build files they need.
