@@ -87,6 +87,6 @@ if (( ${#present[@]} )); then
   echo "removed from the kit: ${present[*]}"
 fi
 
-# Developer test suites include oracle captures and cross-suite registrations; none belong in a player kit.
+# Fixture cards may include captured saves. Keep every source/test/CMake file; exclude only card/state data.
 # This is part of every reproducible kit build, before the artifact can be uploaded.
 python3 tools/packaging/filter_setup_kit.py "${ZIP}" --stage "dist/stage-setup-${ARTIFACT}"

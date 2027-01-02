@@ -1,87 +1,87 @@
-"""Synthetic setup-kit exclusion and integrity checks; no game or captured memory-card bytes."""
+"""Synthetic data-only packaging checks; no game or captured card/state bytes."""
 import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+import warnings
 import zipfile
 from filter_setup_kit import audit, filter_kit
 
 class KitGuardTests(unittest.TestCase):
-    def test_entire_runtime_test_tree_excluded_and_production_unchanged(self):
+    def test_all_non_data_including_developer_suites_retained(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / 'kit.zip'
             keep = {'Tomb_Raider_III': b'synthetic executable marker',
                     'psxrecomp/runtime/src/gpu.c': b'production source marker',
                     'psxrecomp/include/runtime.h': b'production header marker',
-                    'tools/assets/tr3_hdpack.py': b'production tool marker'}
+                    'psxrecomp/runtime/tests/CMakeLists.txt': b'test registration marker',
+                    'psxrecomp/recompiler/tests/test_example.cpp': b'test source marker',
+                    'psxrecomp/tools/tests/test_example.py': b'test source marker',
+                    'psxrecomp/tests/README.md': b'test documentation marker'}
             with zipfile.ZipFile(archive, 'w') as output:
                 for name, data in keep.items(): output.writestr(name, data)
-                output.writestr('psxrecomp/runtime/tests/README.md', b'synthetic test documentation')
-                output.writestr('psxrecomp/runtime/tests/test_example.c', b'synthetic test source')
                 output.writestr('psxrecomp/runtime/tests/fixtures/card.mcd', b'fabricated bytes only')
-            self.assertEqual(filter_kit(archive), 3)
+            self.assertEqual(filter_kit(archive), 1)
             audit(archive)
             with zipfile.ZipFile(archive) as result:
                 self.assertEqual({name: result.read(name) for name in result.namelist()}, keep)
 
-    def test_memory_card_elsewhere_fails_without_rewriting(self):
+    def test_data_suffixes_removed_globally_without_path_whitelist(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / 'kit.zip'
             with zipfile.ZipFile(archive, 'w') as output:
-                output.writestr('unexpected/card.mcr', b'fabricated bytes only')
-            before = hashlib.sha256(archive.read_bytes()).digest()
-            with self.assertRaisesRegex(ValueError, 'outside excluded test tree'): filter_kit(archive)
-            self.assertEqual(hashlib.sha256(archive.read_bytes()).digest(), before)
+                output.writestr('unexpected/card.MCR', b'fabricated bytes only')
+                output.writestr('other/card.MCD', b'fabricated bytes only')
+                output.writestr('anywhere/slot.PSXSTATE', b'fabricated bytes only')
+                output.writestr('keep/state_parser.py', b'production marker')
+            self.assertEqual(filter_kit(archive), 3)
+            audit(archive)
+            with zipfile.ZipFile(archive) as result: self.assertEqual(result.namelist(), ['keep/state_parser.py'])
 
-    def test_private_stage_removes_only_test_tree(self):
+    def test_stage_removes_data_and_preserves_every_source(self):
         with tempfile.TemporaryDirectory() as folder:
             stage = Path(folder) / 'stage-setup-synthetic'
             tests = stage / 'psxrecomp/runtime/tests'; tests.mkdir(parents=True)
-            (tests / 'test_example.c').write_text('synthetic test source')
-            production = stage / 'psxrecomp/runtime/src/runtime.c'; production.parent.mkdir()
-            production.write_text('production source marker')
+            source = tests / 'CMakeLists.txt'; source.write_text('registration marker')
+            (tests / 'card.mcd').write_bytes(b'fabricated bytes only')
+            (stage / 'outside.psxstate').write_bytes(b'fabricated bytes only')
             archive = Path(folder) / 'kit.zip'
             with zipfile.ZipFile(archive, 'w') as output: output.writestr('README.md', b'synthetic kit')
             filter_kit(archive, stage)
-            self.assertFalse(tests.exists())
-            self.assertEqual(production.read_text(), 'production source marker')
+            self.assertEqual(source.read_text(), 'registration marker')
+            self.assertFalse((tests / 'card.mcd').exists())
+            self.assertFalse((stage / 'outside.psxstate').exists())
 
-    def test_all_four_developer_roots_excluded(self):
+    def test_duplicate_entry_rejected_without_rewriting(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / 'kit.zip'
-            roots = ('psxrecomp/runtime/tests', 'psxrecomp/recompiler/tests',
-                     'psxrecomp/tools/tests', 'psxrecomp/tests')
-            with zipfile.ZipFile(archive, 'w') as output:
-                for root in roots: output.writestr(root + '/nested/case.txt', b'fabricated test marker')
-                output.writestr('psxrecomp/runtime/src/main.cpp', b'production source marker')
-            self.assertEqual(filter_kit(archive), 4)
-            with zipfile.ZipFile(archive) as result:
-                self.assertEqual(result.namelist(), ['psxrecomp/runtime/src/main.cpp'])
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore', UserWarning)
+                with zipfile.ZipFile(archive, 'w') as output:
+                    output.writestr('same.txt', b'one'); output.writestr('same.txt', b'two')
+            before = archive.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'Duplicate'): filter_kit(archive)
+            self.assertEqual(archive.read_bytes(), before)
 
-    def test_similar_production_path_prefixes_are_retained(self):
+    def test_corrupt_non_data_payload_rejected_without_rewriting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / 'kit.zip'; marker = b'unique uncompressed production marker'
+            with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_STORED) as output: output.writestr('production.bin', marker)
+            raw = bytearray(archive.read_bytes()); offset = raw.index(marker); raw[offset] ^= 1; archive.write_bytes(raw)
+            before = hashlib.sha256(archive.read_bytes()).digest()
+            with self.assertRaises(zipfile.BadZipFile): filter_kit(archive)
+            self.assertEqual(hashlib.sha256(archive.read_bytes()).digest(), before)
+
+    def test_cross_suite_registrations_and_checker_preserved(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / 'kit.zip'
-            keep = {'psxrecomp/runtime/tests_support/helper.h': b'production support marker',
-                    'psxrecomp/tools/testing_helpers.py': b'production tool marker',
-                    'psxrecomp/recompiler/tests_support/helper.h': b'production header marker'}
+            keep = {'psxrecomp/runtime/tests/playtest_diagnostics/CMakeLists.txt': b'cross-suite registration marker',
+                    'psxrecomp/tools/tests/test_playtest_telemetry_analysis.py': b'test source marker',
+                    'psxrecomp/tools/tests/test_replay_diagnostics.py': b'test source marker',
+                    'psxrecomp/runtime/check_test_registration.cmake': b'unchanged production checker'}
             with zipfile.ZipFile(archive, 'w') as output:
                 for name, data in keep.items(): output.writestr(name, data)
             self.assertEqual(filter_kit(archive), 0)
-            with zipfile.ZipFile(archive) as result:
-                self.assertEqual({name: result.read(name) for name in result.namelist()}, keep)
-
-    def test_cross_suite_orphan_inputs_removed_checker_preserved(self):
-        with tempfile.TemporaryDirectory() as folder:
-            archive = Path(folder) / 'kit.zip'
-            checker = 'psxrecomp/cmake/check_test_registration.cmake'
-            with zipfile.ZipFile(archive, 'w') as output:
-                output.writestr('psxrecomp/runtime/tests/playtest_diagnostics/CMakeLists.txt', b'synthetic cross-suite registration')
-                output.writestr('psxrecomp/tools/tests/test_playtest_telemetry_analysis.py', b'synthetic test marker')
-                output.writestr('psxrecomp/tools/tests/test_replay_diagnostics.py', b'synthetic test marker')
-                output.writestr(checker, b'production checker must remain unchanged')
-            self.assertEqual(filter_kit(archive), 3)
-            with zipfile.ZipFile(archive) as result:
-                self.assertEqual(result.namelist(), [checker])
-                self.assertEqual(result.read(checker), b'production checker must remain unchanged')
+            with zipfile.ZipFile(archive) as result: self.assertEqual({name: result.read(name) for name in result.namelist()}, keep)
 
 if __name__ == '__main__': unittest.main()

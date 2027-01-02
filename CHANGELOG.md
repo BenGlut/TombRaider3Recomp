@@ -4,7 +4,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.3.0
 
-- Setup kits exclude framework developer test suites and refuse memory-card files; production sources and programs are unchanged.
+- Setup kits exclude fixture memory-card and save-state data; all other source, test, build and program files are unchanged.
 
 - HD textures from your disc now include nine title, legal and loading pictures. Menu-ring objects, other menu pages,
   credits, end pictures and films retain their original artwork.

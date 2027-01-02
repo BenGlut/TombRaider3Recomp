@@ -68,8 +68,8 @@ Version 0.3.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `xxh3.py`: XXH3 64 bits, seed 0, in plain Python: the hash by which the engine names a texture. xxh3(bytes) -> int.
 
 ## tools/packaging
-- `filter_setup_kit.py` [archive --stage]: Exclude framework developer test suites from newly built setup kits; refuse other memory cards.
-- `test_filter_setup_kit.py`: Synthetic setup-kit exclusion and integrity checks; no game or captured memory-card bytes.
+- `filter_setup_kit.py` [archive --stage]: Remove fixture memory cards and save states from new kits; preserve every other file byte-for-byte.
+- `test_filter_setup_kit.py`: Synthetic data-only packaging checks; no game or captured card/state bytes.
 
 ## tools/run
 - `build.sh`: [measure]: the program, in build-release/.
