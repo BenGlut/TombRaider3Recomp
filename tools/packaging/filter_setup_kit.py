@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exclude the framework runtime test tree from newly built setup kits; refuse other memory cards."""
+"""Exclude framework developer test suites from newly built setup kits; refuse other memory cards."""
 import argparse
 import hashlib
 from pathlib import Path, PurePosixPath
@@ -7,7 +7,8 @@ import shutil
 import tempfile
 import zipfile
 
-TEST_TREE = 'psxrecomp/runtime/tests'
+TEST_TREES = ('psxrecomp/runtime/tests', 'psxrecomp/recompiler/tests',
+              'psxrecomp/tools/tests', 'psxrecomp/tests')
 
 def normalized(name):
     path = PurePosixPath(name.replace('\\', '/'))
@@ -17,14 +18,14 @@ def normalized(name):
 
 def is_test_tree(name):
     name = normalized(name)
-    return name == TEST_TREE or name.startswith(TEST_TREE + '/')
+    return any(name == root or name.startswith(root + '/') for root in TEST_TREES)
 
 def audit(archive):
     with zipfile.ZipFile(archive) as source:
         bad = [row.filename for row in source.infolist()
                if is_test_tree(row.filename) or normalized(row.filename).endswith(('.mcd', '.mcr'))]
     if bad:
-        raise ValueError('Forbidden runtime tests or memory-card data: ' + ', '.join(bad[:8]))
+        raise ValueError('Forbidden developer tests or memory-card data: ' + ', '.join(bad[:8]))
 
 def filter_kit(archive, stage=None):
     archive = Path(archive)
@@ -59,11 +60,12 @@ def filter_kit(archive, stage=None):
         stage = Path(stage).resolve()
         if not stage.name.startswith('stage-setup-'):
             raise ValueError('Not a setup stage directory')
-        tests = stage / TEST_TREE
-        if tests.exists():
-            if tests.is_symlink() or not tests.resolve().is_relative_to(stage):
-                raise ValueError('Runtime test stage escapes its setup folder')
-            shutil.rmtree(tests)
+        for root in TEST_TREES:
+            tests = stage / root
+            if tests.exists():
+                if tests.is_symlink() or not tests.resolve().is_relative_to(stage):
+                    raise ValueError('Developer test stage escapes its setup folder')
+                shutil.rmtree(tests)
     audit(archive)
     return len(removed)
 
@@ -73,7 +75,7 @@ def main():
     parser.add_argument('--stage', type=Path)
     args = parser.parse_args()
     removed = filter_kit(args.archive, args.stage)
-    print(f'Kit guard: excluded {removed} runtime-test entries; production payloads unchanged; no memory cards')
+    print(f'Kit guard: excluded {removed} developer-test entries; production payloads unchanged; no memory cards')
 
 if __name__ == '__main__':
     main()
