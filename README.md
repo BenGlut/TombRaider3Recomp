@@ -31,7 +31,7 @@
 
 | <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | The launcher switch makes level and cutscene textures four times larger from your disc. Version 0.3.0 also adds nine title, legal and loading pictures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their original artwork. Existing level and cutscene pack pictures are unchanged. |
+| **No BIOS to find** | **HD textures** | **High resolution** | **Original speed** | **Sound from your disc** |
 
 </div>
 
@@ -78,7 +78,7 @@
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Jungle was played by a script, then ended with the game's own level-skip buttons; the camp scene, the statistics and the next level follow. No level was played through by hand, and the other levels are not tested |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Kit 0.3.0, Apple M4: five uninterrupted minutes of living Jungle movement in each mode, original and HD, at 60.00 VBlanks/s, with no sound-device underruns or dropped samples. The update from 0.2.0 preserved cards, two living save states and settings; the launcher upgraded the old HD pack. These are scripted first-level tests with the real audio device muted, not acoustic listening tests. |
-| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | The launcher switch makes level and cutscene textures four times larger from your disc. Version 0.3.0 also adds nine title, legal and loading pictures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their original artwork. Existing level and cutscene pack pictures are unchanged. |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | The launcher switch makes level and cutscene textures four times larger from your disc; in the Jungle they replace 99 % of the textured draws. Version 0.3.0 also adds nine title, legal and loading pictures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their original artwork. Existing level and cutscene pack pictures are unchanged. |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music and effects from your disc; the music was measured at the disc's own level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved with a Savegame Crystal, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | Supported program: SLUS-00691. English title lettering was observed in the tested disc. Its region is identified by the disc and program, not by an artwork filename. Other serials are not tested. |
