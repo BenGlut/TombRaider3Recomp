@@ -41,7 +41,7 @@ method = "switch"
 switch = "HD Textures (from your disc)"
 command = "python3 tools/assets/tr3_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SLUS-00691-dualpass --ai"
 ai_pass = true
-time = "about 4 minutes on an Apple M6"
+time = "about 9 minutes on an Apple M4"
 size = "about 1.1 GB"
 needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass"]
 
@@ -59,7 +59,7 @@ text = "The game drawn at up to four times the console's resolution"
 
 [[adds]]
 id = "hd"
-text = "HD textures made on your computer from your own disc, four times larger"
+text = "HD textures and nine title, legal and loading pictures, made on your computer from your own disc"
 
 [[controls]]
 pad = "D-pad"
@@ -107,7 +107,7 @@ state = "Played on macOS"
 
 [[status]]
 area = "Jungle (first level)"
-state = "Walked on macOS by a script, with sound; ended with the game's level-skip buttons, not played through"
+state = "Candidate 0.3.0: five continuous living minutes in each original/HD mode at 60.00 VBlanks/s on Apple M4, with no sound-device gaps; muted scripted tests. Kit validation pending; not played through."
 
 [[status]]
 area = "Save and load"
@@ -121,7 +121,7 @@ state = "The second level starts; none of the others is tested"
 text = "Some menu pages are drawn as plain colour gradients (not yet compared with the original)."
 
 [[known_issues]]
-text = "With HD textures on, the menus, their lettering, loading screens and films keep their original pictures."
+text = "Moving menu-ring objects, other menu pages, credits, end pictures and films keep their original pictures; nine title, legal and loading pictures are included in the HD pack."
 
 [[known_issues]]
 text = "With HD textures on, the game takes about 1 to 1.2 GB of memory instead of about 225 MB."

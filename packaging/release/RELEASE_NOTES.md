@@ -1,16 +1,19 @@
-# Tomb Raider III Recompiled 0.2.0
+# Tomb Raider III Recompiled 0.3.0
 
-HD textures, made on your computer from your own disc. Tomb Raider III for the PlayStation (USA (NTSC), SLUS-00691).
+Draft: validation is in progress. This version is not ready to publish.
 
-- New: the switch **HD Textures (from your disc)** on the launcher's Mods page. The textures of the levels and cutscenes are made four
-  times larger before the next start: about 4 minutes on an Apple M6, about 1.1 GB, once. The second pass needs a graphics card with
-  Vulkan or Metal.
-- Menus, lettering, loading screens and films keep their original pictures.
-- With HD textures on there are no slowdowns: a script played for 14 minutes out of 20 on a Mac mini (M6), loading the start of the
-  level again each time Lara died, without a gap in the sound; a shorter run of five minutes had one short gap, cause not looked for.
-  The game then takes about 1 to 1.2 GB of memory instead of about 225 MB.
-- **Updating from 0.1.0:** close the game, unzip the new kit over the same folder, open **Tomb_Raider_III** and click
-  **Generate & rebuild** again. It compiles the whole game again (a few minutes); memory cards, save states and settings stay. If you
-  moved or renamed the folder after installing it, unzip into a new one. Tried on macOS only.
-- macOS, Windows and Linux setup kits. No game disc, game code or retail BIOS is included; the free OpenBIOS is built in.
-- A script played it on macOS; no person has played it yet, and Windows and Linux play were not tested.
+HD pictures are made on your computer from your own disc. This version adds nine title, legal and loading pictures to the
+existing level and cutscene textures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their
+original artwork. No game artwork is included in the kits.
+
+The full pack took about nine minutes on an Apple M4. All existing 0.2.0 pack pictures were byte-identical in both a fresh pack
+and an extension of a copied old pack. One existing damaged second-pass drawing retains its first pass, as in 0.2.0.
+
+The candidate loaded copied cards written by the genuine public 0.2.0. Living Jungle movement ran without interruption for
+300.212 seconds without HD and 301.401 seconds with HD, both at 60.00 VBlanks/s on Apple M4, with no sound-device underruns or
+dropped samples. The real sound device was muted. These were scripted candidate tests, not acoustic listening tests or complete
+playthroughs. The HD run validates the existing level pack too; its draw count is not a new gain from the nine added screens.
+Update and actual platform-kit results remain pending.
+
+Updating from 0.2.0 will use the same folder and Generate & rebuild. Preservation of cards, save states and settings must still
+be validated on the new kit before this draft can become a release.

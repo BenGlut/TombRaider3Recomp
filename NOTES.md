@@ -72,6 +72,26 @@ tools/run/save_load.sh
 
 Debug port 4478. The disc is read from `ISO/`, which git ignores.
 
+## Strict title, legal and loading pictures (0.3.0, validation in progress)
+
+- The nine exact supported paths are `PIX/INITLOAD.RAW`, `PIX/HOUSE.RAW`, `PIX/INDIA.RAW`, `PIX/LONDON.RAW`,
+  `PIX/NEVADA.RAW`, `PIX/SOUTHPAC.RAW`, `PIX/ANTARC.RAW`, `PIXUS/TITLEUS.RAW` and `PIXUS/LEGALUS.RAW`.
+  `MENU.FF`, credits/end pictures and unknown paths are excluded even when explicitly requested.
+- Synthetic tests passed. Fresh and copied-pack extension produced 40,720 PNG names for 20,936 drawings; all 40,702 old
+  PNGs were byte-identical, and source old-pack hashes and modification times were unchanged. These are not coverage percentages.
+- Apple M4: a cold original/HD/original title comparison was visually reviewed. The title logo and background were sharper;
+  moving ring objects remain excluded. English title lettering was observed in both captures. The disc serial and program,
+  not the artwork filename, establish the tested disc identity.
+- A card genuinely written by public 0.2.0 loaded through its unchanged passport route in the candidate. A fresh copy then
+  passed 300.212 s of living Jungle movement without HD: 60.0009 VBlanks/s, slowest half-minute 59.9811, zero sound underruns,
+  drops or unknown dispatches, health 1000 throughout, 192 changed-position samples. Real muted CoreAudio clock: 99.99955%.
+  Beginning/middle/end pictures were reviewed. This is not acoustic listening, a full-level playthrough or a kit-update proof.
+- Same binary, card and route with HD: 301.401 s, 60.0032 VBlanks/s, slowest interval 59.9740, health 1000, 191 changed-position
+  samples, zero sound underruns/drops/unknown dispatches, muted CoreAudio clock 100.00585%. Both modes passed visual review.
+  This checks the existing HD route too; its applied-draw count is not a new 0.3.0 gain over 0.2.0.
+- Public-kit update and final platform-kit validation remain pending. Historical 0.2.0 measurements below do not count as those
+  gates. No dithering change is part of this version.
+
 ## HD textures (0.2.0, branch work-0.2.0)
 
 - Level files (`DATA/*.PSX`, `CUTS/*.PSX`) hold one texture block: page count, pages of 32768 bytes (4 bpp 256x256), palette count,

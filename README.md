@@ -31,7 +31,7 @@
 
 | <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
 |:---:|:---:|:---:|:---:|:---:|
-| **No BIOS to find** | **HD textures** | **High resolution** | **Original speed** | **Sound from your disc** |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | The launcher switch makes level and cutscene textures four times larger from your disc. Version 0.3.0 also adds nine title, legal and loading pictures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their original artwork. Existing level and cutscene pack pictures are unchanged. |
 
 </div>
 
@@ -77,11 +77,11 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The Jungle was played by a script, then ended with the game's own level-skip buttons; the camp scene, the statistics and the next level follow. No level was played through by hand, and the other levels are not tested |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc (60 fields a second, 30 pictures): with HD textures on, a script played the Jungle from the kit for 14 minutes out of 20, without a stop or a gap in the sound, on a Mac mini (M6). Lara dies often under a script: the start of the level was loaded again 24 times |
-| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels and cutscenes, four times larger, made on your computer before the next start. In the Jungle they replace 99 % of the textured draws. The menus, their lettering, loading screens and films keep their original pictures. Some surfaces stay coarse: their original textures have very little detail. With them on there are no slowdowns (in the tests, on Mac minis), and the game takes about 1 to 1.2 GB of memory instead of about 225 MB. |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Candidate 0.3.0, Apple M4: five uninterrupted minutes of living Jungle movement in each mode, original and HD, at 60.00 VBlanks/s, with no sound-device underruns or dropped samples. Actual-kit validation is pending. These are scripted first-level tests with the real audio device muted, not acoustic listening tests. |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | The launcher switch makes level and cutscene textures four times larger from your disc. Version 0.3.0 also adds nine title, legal and loading pictures. Moving menu-ring objects, other menu pages, credits, end pictures and films retain their original artwork. Existing level and cutscene pack pictures are unchanged. |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music and effects from your disc; the music was measured at the disc's own level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved with a Savegame Crystal, then loaded after a restart |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The American disc, in English. The French disc is not supported yet |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | Supported program: SLUS-00691. English title lettering was observed in the tested disc. Its region is identified by the disc and program, not by an artwork filename. Other serials are not tested. |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit and ran Lara in the bedroom of Lara's Home (speed and sound were not measured there). On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a

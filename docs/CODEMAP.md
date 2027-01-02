@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
+Version 0.3.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -42,7 +42,7 @@ Version 0.2.0. psxrecomp f2051c92b5; recomp-ui c40e9d59d1
 - `manifest.toml`
 
 ## packaging/release
-- `RELEASE_NOTES.md`: Tomb Raider III Recompiled 0.2.0
+- `RELEASE_NOTES.md`: Tomb Raider III Recompiled 0.3.0
 
 ## scripts
 - `package_setup_kit.sh`: Self-compile kit (setup host, no game code) for Tomb Raider III Recompiled.

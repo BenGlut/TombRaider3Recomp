@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0
+
+- HD textures from your disc now include nine title, legal and loading pictures. Menu-ring objects, other menu pages,
+  credits, end pictures and films retain their original artwork.
+- Existing level and cutscene pictures are unchanged. A pack made by 0.2.0 can be extended; its existing pictures are preserved.
+- Candidate runtime validation on Apple M4: a copied card written by public 0.2.0 loaded, then living Jungle movement ran
+  continuously for five minutes without HD and five minutes with HD at 60.00 VBlanks/s, with no sound-device gaps or dropped samples.
+  Kit update and platform-kit validation are pending; these were scripted candidate tests, with the real audio device muted.
+
 ## 0.2.0
 
 - HD textures (from your disc): a switch on the launcher's Mods page. The textures of the levels and cutscenes, four times larger in two
